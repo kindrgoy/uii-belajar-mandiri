@@ -1,0 +1,3960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferensi, Kebiasaan, dan Persepsi Efektivitas Metode Belajar Mandiri Mahasiswa UII</title>
+    <meta name="description" content="Laporan Analisis Hasil Survei Kuantitatif dan Kualitatif (N = 51 Responden) — Kelompok Rifqi, Probabilitas dan Statistika, Universitas Islam Indonesia.">
+
+    <!-- Fonts: Bricolage Grotesque (display), Manrope (body), JetBrains Mono (data labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           01. THEME TOKENS
+           Change these variables to re-theme the entire presentation.
+           ============================================================ */
+        :root {
+            /* Stage / base */
+            --stage-bg: #030b0e;
+            --slide-bg: #f3f7f6;
+
+            /* Core palette — deep ink, teal, cyan, cool paper */
+            --ink: #071216;
+            --ink-2: #0b1c24;
+            --ink-3: #12303a;
+            --text: #102a33;
+            --text-2: #314d57;
+            --muted: #566f77;
+            --faint: #7b9299;
+            --teal: #008b9a;
+            --teal-strong: #00737f;
+            --cyan: #00bfd0;
+            --cyan-bright: #00c2d1;
+            --cyan-soft: #dff8fb;
+            --sky: #38bdf8;
+            --paper: #f3f7f6;
+            --surface: #ffffff;
+            --line: #d6e3e5;
+            --line-soft: #e6eef0;
+            --track: #e5edef;
+            --amber: #e99a22;
+            --amber-bg: #fff7e9;
+            --amber-text: #774809;
+
+            /* Dark surfaces */
+            --dark: #071216;
+            --dark-2: #0b1d24;
+            --white: #f6fbfb;
+            --white-muted: #a9c0c6;
+            --white-faint: rgba(234, 247, 248, .6);
+            --dark-line: rgba(255, 255, 255, .12);
+
+            /* Type */
+            --font-display: 'Bricolage Grotesque', 'Manrope', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* Shape & depth */
+            --r-lg: 28px;
+            --r-md: 22px;
+            --r-sm: 14px;
+            --shadow-card: 0 26px 60px -44px rgba(4, 22, 28, .38), inset 0 1px 0 rgba(255, 255, 255, .75);
+            --shadow-dark: 0 32px 70px -38px rgba(0, 0, 0, .65);
+
+            /* Motion */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            /* Stage rhythm */
+            --pad-x: 88px;
+            --pad-top: 62px;
+            --pad-bottom: 46px;
+        }
+
+        /* ============================================================
+           02. RESET & BASE
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        h1, h2, h3, p, ul, ol, figure {
+            margin: 0;
+            padding: 0;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        ::selection {
+            background: rgba(0, 194, 209, .3);
+        }
+
+        /* ============================================================
+           03. FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           (viewed from the frontend-slides skill, included in full)
+           ============================================================ */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920×1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system */
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        /* 7. Print one fixed-size slide per page */
+        @media print {
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ============================================================
+           04. DECK CHROME (OUTSIDE THE 1920×1080 STAGE)
+           Navigation pill, edit button, edit toolbar. These never
+           participate in slide layout; they are hidden for print/export.
+           ============================================================ */
+        .deck-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 8px;
+            background: rgba(4, 15, 19, .88);
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 999px;
+            box-shadow: 0 18px 45px -12px rgba(0, 0, 0, .6);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            color: #eaf6f7;
+            font-family: var(--font-mono);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%) translateY(10px);
+            transition: opacity .28s ease, transform .28s var(--ease-out-expo);
+        }
+
+        .deck-controls.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .ctrl-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #dceff2;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+        }
+
+        .ctrl-btn:focus-visible,
+        .ctrl-dot:focus-visible,
+        .edit-toggle:focus-visible,
+        .edit-bar button:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 2px;
+        }
+
+        .ctrl-btn svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+
+        .ctrl-count {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            padding: 0 8px;
+            font-size: 12px;
+            letter-spacing: .08em;
+            white-space: nowrap;
+            color: var(--white-muted);
+        }
+
+        .ctrl-count b {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .ctrl-progress {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding: 0 4px;
+        }
+
+        .ctrl-dot {
+            width: 17px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            padding: 0;
+            transition: width .35s var(--ease-out-expo);
+        }
+
+        .ctrl-dot::before {
+            content: '';
+            width: 100%;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .24);
+            transition: background .25s ease;
+        }
+
+        .ctrl-dot:hover::before {
+            background: rgba(255, 255, 255, .6);
+        }
+
+        .ctrl-dot.active {
+            width: 32px;
+        }
+
+        .ctrl-dot.active::before {
+            background: var(--cyan);
+        }
+
+        /* --- Edit mode affordances (JS-driven hover, 400ms grace period) --- */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 84px;
+            height: 84px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+
+        .edit-toggle {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 38px;
+            padding: 0 14px 0 12px;
+            border-radius: 999px;
+            background: rgba(5, 16, 20, .88);
+            border: 1px solid rgba(255, 255, 255, .16);
+            color: #eaf6f7;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .28s ease, background .2s ease;
+        }
+
+        .edit-toggle.show,
+        .edit-toggle.active,
+        .edit-toggle:focus-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .edit-toggle:hover {
+            background: rgba(9, 31, 38, .96);
+        }
+
+        .edit-toggle.active {
+            background: var(--teal);
+            border-color: rgba(255, 255, 255, .28);
+            color: #fff;
+        }
+
+        .edit-toggle svg {
+            width: 15px;
+            height: 15px;
+            display: block;
+        }
+
+        .edit-bar {
+            position: fixed;
+            top: 16px;
+            left: 110px;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 38px;
+            padding: 0 7px 0 14px;
+            border-radius: 999px;
+            background: rgba(5, 16, 20, .92);
+            border: 1px solid rgba(0, 194, 209, .36);
+            color: #eaf6f7;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            letter-spacing: .02em;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition: opacity .25s ease, transform .25s var(--ease-out-expo);
+        }
+
+        body.is-editing .edit-bar {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        body.is-editing .edit-hotzone {
+            display: none;
+        }
+
+        .edit-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-status i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 4px rgba(0, 194, 209, .16);
+            flex: none;
+        }
+
+        .edit-bar button {
+            height: 26px;
+            padding: 0 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            transition: background .2s ease, border-color .2s ease;
+        }
+
+        .edit-bar button:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .edit-bar button.primary {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: #042025;
+            font-weight: 600;
+        }
+
+        .edit-bar button.primary:hover {
+            background: #28d4e3;
+        }
+
+        body.is-editing [data-edit-id] {
+            cursor: text;
+        }
+
+        body.is-editing [data-edit-id]:hover {
+            outline: 1.5px dashed rgba(0, 194, 209, .9);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        body.is-editing [data-edit-id]:focus {
+            outline: 2px solid var(--cyan);
+            outline-offset: 4px;
+            border-radius: 4px;
+            background: rgba(0, 194, 209, .09);
+        }
+
+        body.is-editing .deck-controls {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           05. SHARED SLIDE SYSTEM — LIGHT SLIDES
+           Cool paper, restrained grid, a soft orbital ring top-right,
+           and a single vertical rhythm shared by slides 2–8.
+           ============================================================ */
+        .slide {
+            transition: opacity .42s ease, visibility 0s linear .42s;
+        }
+
+        .slide.active,
+        .slide.visible {
+            transition: opacity .42s ease, visibility 0s linear 0s;
+        }
+
+        .slide--light {
+            color: var(--text);
+            background:
+                radial-gradient(1100px 620px at 94% -10%, rgba(0, 194, 209, .1), transparent 62%),
+                radial-gradient(900px 640px at -6% 106%, rgba(0, 139, 154, .075), transparent 62%),
+                linear-gradient(180deg, #f6f9f8 0%, #eef4f3 100%);
+        }
+
+        .slide--light::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(7, 18, 22, .032) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(7, 18, 22, .032) 1px, transparent 1px);
+            background-size: 96px 96px;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .95), rgba(0, 0, 0, .25) 62%, transparent 100%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .95), rgba(0, 0, 0, .25) 62%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .slide--light::after {
+            content: '';
+            position: absolute;
+            right: -250px;
+            top: -290px;
+            width: 760px;
+            height: 760px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 139, 154, .11);
+            box-shadow: 0 0 0 92px rgba(0, 139, 154, .026), 0 0 0 184px rgba(0, 139, 154, .018);
+            pointer-events: none;
+        }
+
+        .slide-inner {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Shared reveal & exit choreography --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition:
+                opacity .65s var(--ease-out-expo) var(--delay, 0s),
+                transform .75s var(--ease-out-expo) var(--delay, 0s);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide:not(.visible) .reveal {
+            transition: none;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        /* --- Header --- */
+        .slide-head {
+            flex: none;
+        }
+
+        .head-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            height: 24px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 19px;
+            line-height: 24px;
+            font-weight: 600;
+            letter-spacing: .105em;
+            text-transform: uppercase;
+            color: var(--teal-strong);
+            white-space: nowrap;
+        }
+
+        .eyebrow-num {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .eyebrow .slash {
+            color: #98aeb3;
+            font-weight: 400;
+        }
+
+        .tracker {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: none;
+        }
+
+        .tracker i {
+            display: block;
+            width: 14px;
+            height: 4px;
+            border-radius: 99px;
+            background: #c8d8db;
+            transition: width .45s var(--ease-out-expo), background .3s ease;
+        }
+
+        .tracker i.on {
+            width: 38px;
+            background: var(--teal);
+        }
+
+        .slide-title {
+            margin-top: 14px;
+            max-width: 1540px;
+            font-family: var(--font-display);
+            font-size: 62px;
+            font-weight: 650;
+            line-height: 1.06;
+            letter-spacing: -.024em;
+            color: var(--ink);
+            text-wrap: balance;
+        }
+
+        /* --- Footer --- */
+        .slide-foot {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 22px;
+            margin-top: 22px;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            line-height: 22px;
+            font-weight: 500;
+            letter-spacing: .055em;
+            text-transform: uppercase;
+            color: var(--faint);
+            white-space: nowrap;
+        }
+
+        .slide-foot .foot-rule {
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .slide-foot .dot-sep {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #a9bcc0;
+            flex: none;
+        }
+
+        .slide-foot .page {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        /* --- Reusable surfaces --- */
+        .panel {
+            background: rgba(255, 255, 255, .93);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        .panel--dark {
+            position: relative;
+            overflow: hidden;
+            color: var(--white);
+            background:
+                radial-gradient(420px 280px at 100% 0%, rgba(0, 194, 209, .17), transparent 70%),
+                linear-gradient(150deg, #0d2229 0%, #071318 72%);
+            border: 1px solid rgba(0, 194, 209, .24);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 650;
+            line-height: 1.14;
+            letter-spacing: -.014em;
+            color: var(--ink);
+        }
+
+        .panel--dark .panel-title {
+            color: #fff;
+        }
+
+        .title-tag {
+            display: block;
+            margin-top: 7px;
+            font-family: var(--font-mono);
+            font-size: 15.5px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--teal);
+        }
+
+        .panel--dark .title-tag {
+            color: var(--cyan);
+        }
+
+        .panel-kicker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: .11em;
+            text-transform: uppercase;
+            color: var(--teal);
+        }
+
+        .panel-kicker::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--line-soft);
+        }
+
+        .panel--dark .panel-kicker {
+            color: var(--cyan);
+        }
+
+        .panel--dark .panel-kicker::after {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        /* --- Bulleted insight lists (diamond markers, no generic dots) --- */
+        .bullet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 26px;
+            font-size: 22.5px;
+            line-height: 1.42;
+            font-weight: 500;
+            color: var(--text-2);
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: .56em;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--teal);
+            transform: rotate(45deg);
+        }
+
+        .bullet-list strong {
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .panel--dark .bullet-list li {
+            color: rgba(234, 247, 248, .84);
+        }
+
+        .panel--dark .bullet-list li::before {
+            background: var(--cyan);
+        }
+
+        .panel--dark .bullet-list strong {
+            color: #fff;
+        }
+
+        /* --- Chart primitives --- */
+        .chart-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .chart-title {
+            font-family: var(--font-display);
+            font-size: 29px;
+            font-weight: 650;
+            line-height: 1.18;
+            letter-spacing: -.014em;
+            color: var(--ink);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 10px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            background: #e9f5f5;
+            color: var(--teal-strong);
+            font-family: var(--font-mono);
+            font-size: 15.5px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: .045em;
+            text-transform: uppercase;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .chart-note {
+            margin-top: 12px;
+            font-size: 19px;
+            line-height: 1.38;
+            font-weight: 500;
+            color: var(--faint);
+        }
+
+        .chart-note strong {
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        .legend {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            padding-top: 5px;
+            flex: none;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 19px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .legend-swatch {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            flex: none;
+        }
+
+        /* Horizontal bars: width is set inline with --w; motion scales on X */
+        .hbar-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hbar-row {
+            display: grid;
+            grid-template-columns: var(--label-w, 138px) 1fr var(--value-w, 42px);
+            align-items: center;
+            gap: var(--hbar-gap, 14px);
+        }
+
+        .hbar-label {
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 600;
+            color: var(--text-2);
+            white-space: nowrap;
+        }
+
+        .hbar-track {
+            height: 20px;
+            border-radius: 6px;
+            background: var(--track);
+            overflow: hidden;
+        }
+
+        .hbar-fill {
+            width: var(--w, 0%);
+            height: 100%;
+            min-width: 7px;
+            border-radius: 6px;
+            background: var(--bar-color, var(--cyan));
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform .95s var(--ease-out-expo);
+            transition-delay: calc(.34s + var(--row, 0) * .07s);
+        }
+
+        .slide.visible .hbar-fill {
+            transform: scaleX(1);
+        }
+
+        .hbar-value {
+            font-family: var(--font-mono);
+            font-size: 21px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: var(--ink);
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 100% stacked bars: segment widths are exact counts via flex-grow */
+        .stack-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stack-row {
+            display: grid;
+            grid-template-columns: 446px 1fr 142px;
+            align-items: center;
+            gap: 18px;
+            min-height: 26px;
+        }
+
+        .stack-label {
+            font-size: 22px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: var(--text-2);
+            white-space: nowrap;
+        }
+
+        .stack-track {
+            display: flex;
+            width: 100%;
+            height: 24px;
+            border-radius: 7px;
+            overflow: hidden;
+            background: var(--track);
+        }
+
+        .stack-seg {
+            flex: var(--n) 1 0;
+            min-width: 0;
+            background: var(--c);
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform .9s var(--ease-out-expo);
+            transition-delay: calc(.34s + var(--row, 0) * .075s + var(--seg, 0) * .035s);
+        }
+
+        .slide.visible .stack-seg {
+            transform: scaleX(1);
+        }
+
+        .stack-active {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            color: var(--ink);
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stack-active span {
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0;
+        }
+
+        /* No exit animation for bar fills — they reset cleanly off-screen */
+        .slide:not(.visible) .hbar-fill,
+        .slide:not(.visible) .bar-fill,
+        .slide:not(.visible) .stack-seg {
+            transition: none;
+        }
+
+        /* ============================================================
+           06. SLIDE 1 — COVER / DARK HERO
+           Left: editorial title. Right: 51 dots = 51 respondents,
+           colored by their effectiveness score (1, 9×3, 16×4, 25×5).
+           ============================================================ */
+        .slide--dark {
+            color: var(--white);
+            background:
+                radial-gradient(1050px 820px at 86% 34%, rgba(0, 194, 209, .17), transparent 62%),
+                radial-gradient(900px 720px at 2% 108%, rgba(0, 139, 154, .16), transparent 62%),
+                linear-gradient(145deg, #08181d 0%, #051114 48%, #040f0f 100%);
+        }
+
+        .slide--dark::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+            background-size: 96px 96px;
+            -webkit-mask-image: radial-gradient(ellipse at 60% 45%, rgba(0, 0, 0, .95), transparent 80%);
+            mask-image: radial-gradient(ellipse at 60% 45%, rgba(0, 0, 0, .95), transparent 80%);
+            pointer-events: none;
+        }
+
+        .slide--dark .eyebrow {
+            color: var(--cyan);
+        }
+
+        .slide--dark .eyebrow-num {
+            color: #fff;
+        }
+
+        .slide--dark .eyebrow .slash {
+            color: rgba(255, 255, 255, .35);
+        }
+
+        .slide--dark .slide-title {
+            color: #f7fbfb;
+        }
+
+        .slide--dark .tracker i {
+            background: rgba(255, 255, 255, .16);
+        }
+
+        .slide--dark .tracker i.on {
+            background: var(--cyan);
+        }
+
+        .slide--dark .slide-foot {
+            color: var(--white-faint);
+        }
+
+        .slide--dark .slide-foot .foot-rule {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .slide--dark .slide-foot .dot-sep {
+            background: rgba(255, 255, 255, .3);
+        }
+
+        .slide--dark .slide-foot .page {
+            color: #fff;
+        }
+
+        .title-slide .slide-inner {
+            padding-top: 58px;
+            padding-bottom: 44px;
+        }
+
+        .title-top {
+            flex: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            font-family: var(--font-mono);
+            font-size: 19px;
+            line-height: 24px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        .title-top .date {
+            color: var(--white-muted);
+            letter-spacing: .08em;
+        }
+
+        .title-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr 520px;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .title-copy {
+            padding-top: 6px;
+        }
+
+        .title-accent {
+            width: 84px;
+            height: 6px;
+            border-radius: 99px;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, var(--cyan), rgba(0, 194, 209, .25));
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform .95s var(--ease-out-expo) .15s;
+        }
+
+        .slide.visible .title-accent {
+            transform: scaleX(1);
+        }
+
+        .title-copy h1 {
+            font-family: var(--font-display);
+            font-size: 96px;
+            font-weight: 650;
+            line-height: .98;
+            letter-spacing: -.034em;
+            color: #f7fbfb;
+        }
+
+        .title-copy h1 .line {
+            display: block;
+            white-space: nowrap;
+            padding-bottom: .055em;
+            margin-bottom: -.035em;
+        }
+
+        .title-copy h1 .hl {
+            color: var(--cyan);
+        }
+
+        .title-sub {
+            margin-top: 32px;
+            max-width: 1080px;
+            font-size: 27px;
+            line-height: 1.45;
+            font-weight: 500;
+            letter-spacing: .004em;
+            color: #abc1c7;
+        }
+
+        /* --- 51-dot respondent constellation --- */
+        .map-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .respondent-map {
+            position: relative;
+            width: 520px;
+            height: 536px;
+            flex: none;
+        }
+
+        .map-stage {
+            position: absolute;
+            inset: 0;
+        }
+
+        .map-corner {
+            position: absolute;
+            top: 0;
+            z-index: 3;
+            font-family: var(--font-mono);
+            font-size: 14.5px;
+            line-height: 1;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--white-faint);
+        }
+
+        .map-corner--left { left: 0; }
+        .map-corner--right { right: 0; color: var(--cyan); }
+
+        .map-ring {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .075);
+            transform: translate(-50%, -50%);
+        }
+
+        .map-ring--1 { width: 468px; height: 468px; }
+        .map-ring--2 { width: 338px; height: 338px; }
+        .map-ring--3 { width: 208px; height: 208px; }
+
+        .map-orbit {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            border: 1px dashed rgba(0, 194, 209, .28);
+            transform: translate(-50%, -50%);
+            animation: orbit-spin 90s linear infinite;
+        }
+
+        .map-orbit::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            margin-left: -4px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 194, 209, .8);
+        }
+
+        @keyframes orbit-spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .map-cross::before,
+        .map-cross::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, .065);
+        }
+
+        .map-cross::before {
+            left: 10px;
+            right: 10px;
+            top: 50%;
+            height: 1px;
+        }
+
+        .map-cross::after {
+            top: 26px;
+            bottom: 26px;
+            left: 50%;
+            width: 1px;
+        }
+
+        .map-dots {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        .dot {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.2);
+            transition:
+                transform .7s var(--ease-spring) calc(.4s + var(--i, 0) * .016s),
+                opacity .45s ease calc(.4s + var(--i, 0) * .016s);
+        }
+
+        .slide.visible .dot {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .slide:not(.visible) .dot {
+            transition: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.2);
+        }
+
+        .dot--s1 { width: 9px; height: 9px; background: #dbe8ea; }
+        .dot--s3 { width: 10px; height: 10px; background: var(--sky); }
+        .dot--s4 { width: 12px; height: 12px; background: #10a4ad; }
+        .dot--s5 { width: 14px; height: 14px; background: var(--cyan); box-shadow: 0 0 18px rgba(0, 194, 209, .36); }
+
+        .map-meta {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            width: 520px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, .11);
+        }
+
+        .map-count {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .map-big {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 650;
+            line-height: .86;
+            letter-spacing: -.035em;
+            color: var(--cyan);
+        }
+
+        .map-word {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: .11em;
+            text-transform: uppercase;
+            color: var(--white-muted);
+        }
+
+        .map-legend {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .map-legend-title {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--white-faint);
+        }
+
+        .map-legend-items {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--white-muted);
+        }
+
+        .map-legend-items span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .map-legend-items i {
+            display: block;
+            border-radius: 50%;
+            flex: none;
+        }
+
+        .title-foot {
+            flex: none;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, .13);
+        }
+
+        .team {
+            display: flex;
+            gap: 52px;
+        }
+
+        .author-name {
+            display: block;
+            font-size: 23px;
+            line-height: 1.3;
+            font-weight: 700;
+            color: #f1f8f9;
+            white-space: nowrap;
+        }
+
+        .author-id {
+            display: block;
+            margin-top: 4px;
+            font-family: var(--font-mono);
+            font-size: 18px;
+            line-height: 1.3;
+            letter-spacing: .04em;
+            color: #3fc9d6;
+        }
+
+        .brand-meta {
+            text-align: right;
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: 500;
+            color: var(--white-muted);
+        }
+
+        /* ============================================================
+           07. SLIDE 2 — CONTEXT & METHOD
+           Left: single editorial sheet with three numbered rows.
+           Right: two hero stats + a variable/scale key.
+           ============================================================ */
+        .slide-body {
+            flex: 1;
+            min-height: 0;
+        }
+
+        .s2-body {
+            display: grid;
+            grid-template-columns: 878px 1fr;
+            gap: 48px;
+        }
+
+        .brief-sheet {
+            display: flex;
+            flex-direction: column;
+            padding: 8px 42px;
+        }
+
+        .brief-row {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 88px 1fr;
+            gap: 22px;
+            align-items: center;
+            padding: 18px 0;
+            border-top: 1px solid var(--line-soft);
+        }
+
+        .brief-row:first-child {
+            border-top: 0;
+        }
+
+        .brief-index {
+            align-self: flex-start;
+            padding-top: 2px;
+            font-family: var(--font-display);
+            font-size: 64px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -.05em;
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(0, 139, 154, .55);
+        }
+
+        @supports not (-webkit-text-stroke: 1px black) {
+            .brief-index { color: var(--teal); }
+        }
+
+        .brief-copy h3 {
+            font-family: var(--font-display);
+            font-size: 37px;
+            font-weight: 650;
+            line-height: 1.12;
+            letter-spacing: -.018em;
+            color: var(--ink);
+        }
+
+        .brief-copy p {
+            margin-top: 10px;
+            max-width: 650px;
+            font-size: 25px;
+            line-height: 1.48;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .s2-side {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-height: 0;
+        }
+
+        .s2-stats {
+            flex: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            height: 250px;
+        }
+
+        .stat-hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px 32px;
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow-card);
+            color: #fff;
+        }
+
+        .stat-hero--ink {
+            background:
+                radial-gradient(300px 210px at 100% 0%, rgba(0, 194, 209, .22), transparent 70%),
+                linear-gradient(150deg, #0d2229 0%, #071216 100%);
+            border: 1px solid rgba(0, 194, 209, .22);
+        }
+
+        .stat-hero--teal {
+            background:
+                radial-gradient(280px 190px at 100% 0%, rgba(255, 255, 255, .2), transparent 70%),
+                linear-gradient(150deg, #0e9eac 0%, #007b89 100%);
+            border: 1px solid rgba(255, 255, 255, .18);
+        }
+
+        .stat-hero-num {
+            font-family: var(--font-display);
+            font-size: 80px;
+            font-weight: 650;
+            line-height: .88;
+            letter-spacing: -.04em;
+            color: #fff;
+        }
+
+        .stat-hero--ink .stat-hero-num {
+            color: var(--cyan);
+        }
+
+        .stat-hero-label {
+            font-size: 23px;
+            line-height: 1.3;
+            font-weight: 600;
+            color: rgba(255, 255, 255, .9);
+        }
+
+        .stat-hero--ink .stat-hero-label {
+            color: var(--white-muted);
+        }
+
+        .stat-hero-mark {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .18);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-style: normal;
+            color: rgba(255, 255, 255, .68);
+        }
+
+        .variables-panel {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 34px 36px 28px;
+        }
+
+        .panel-heading {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 650;
+            line-height: 1.15;
+            letter-spacing: -.016em;
+            color: var(--ink);
+        }
+
+        .variable-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .variable-list li {
+            display: grid;
+            grid-template-columns: 184px 1fr;
+            align-items: center;
+            gap: 18px;
+            padding: 16px 0;
+            border-top: 1px solid var(--line-soft);
+        }
+
+        .variable-list li:first-child {
+            border-top: 0;
+        }
+
+        .v-type {
+            justify-self: start;
+            min-width: 118px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .v-type--cyan { background: #dff8fb; color: #006873; }
+        .v-type--teal { background: #dcf1ef; color: #005d67; }
+        .v-type--sky { background: #e1f2fd; color: #0c5d87; }
+        .v-type--slate { background: #e8eef1; color: #2b4352; }
+
+        .v-desc {
+            font-size: 24px;
+            line-height: 1.35;
+            font-weight: 500;
+            color: var(--text-2);
+        }
+
+        .v-desc strong {
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        /* ============================================================
+           08. SLIDE 3 — DEMOGRAPHICS & STUDY DURATION
+           Three KPI cards, three mini horizontal-bar charts,
+           and a full-width limitation callout.
+           ============================================================ */
+        .s3-body {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .kpi-row {
+            flex: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            height: 158px;
+        }
+
+        .kpi-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 22px 30px;
+        }
+
+        .kpi-num {
+            font-family: var(--font-display);
+            font-size: 64px;
+            font-weight: 650;
+            line-height: .92;
+            letter-spacing: -.038em;
+            color: var(--ink);
+        }
+
+        .kpi-card:first-child .kpi-num {
+            color: var(--teal);
+        }
+
+        .kpi-cap {
+            margin-top: 9px;
+            font-size: 22px;
+            line-height: 1.3;
+            font-weight: 600;
+            color: var(--text-2);
+        }
+
+        .kpi-idx {
+            position: absolute;
+            top: 24px;
+            right: 26px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: .1em;
+            color: var(--faint);
+        }
+
+        .mini-charts {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .mini-chart {
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 30px 24px;
+        }
+
+        .mini-chart-title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 650;
+            line-height: 1.18;
+            letter-spacing: -.014em;
+            color: var(--ink);
+        }
+
+        .mini-chart .hbar-list {
+            flex: 1;
+            gap: 19px;
+            margin-top: 18px;
+        }
+
+        .mini-chart .hbar-row {
+            --label-w: 136px;
+            --value-w: 36px;
+            --hbar-gap: 14px;
+        }
+
+        .mini-chart .hbar-label {
+            font-size: 21px;
+        }
+
+        .mini-chart .hbar-value {
+            font-size: 21px;
+        }
+
+        .mini-note {
+            margin-top: auto;
+            padding-top: 14px;
+            font-size: 19px;
+            line-height: 1.38;
+            font-weight: 500;
+            color: var(--faint);
+        }
+
+        .limitation {
+            flex: none;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 28px;
+            border-radius: 18px;
+            border-left: 5px solid var(--amber);
+            background: linear-gradient(90deg, #fff7e9 0%, #fffaf1 100%);
+            box-shadow: 0 16px 36px -34px rgba(119, 72, 9, .45);
+            color: var(--amber-text);
+            font-size: 20.5px;
+            line-height: 1.42;
+            font-weight: 500;
+        }
+
+        .limitation strong {
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* ============================================================
+           09. SLIDES 4 & 6 — IN-CLASS / OUT-OF-CLASS ACTIVITIES
+           One wide 100% stacked chart card on top, three insight
+           cards underneath (with the middle card in dark ink on S4).
+           ============================================================ */
+        .s4-body,
+        .s6-body {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .stack-card {
+            flex: none;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 34px 22px;
+        }
+
+        .s4-body .stack-card { height: 347px; }
+        .s6-body .stack-card { height: 382px; }
+
+        .stack-card .chart-head {
+            margin-bottom: 14px;
+        }
+
+        .stack-card .chart-title {
+            font-size: 28px;
+        }
+
+        .stack-card .stack-list {
+            justify-content: center;
+        }
+
+        .stack-card .chart-note {
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        .three-cards {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .three-cards .panel {
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 26px 30px 24px;
+        }
+
+        .s4-body .three-cards .bullet-list {
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .s6-body .three-cards .bullet-list {
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .three-cards .panel-title {
+            font-size: 29px;
+        }
+
+        .three-cards .bullet-list {
+            margin-top: 18px;
+        }
+
+        .three-cards .bullet-list li {
+            font-size: 22px;
+        }
+
+        /* --- Slide 6 dark "Eksplorasi Metode Baru" card --- */
+        .explore-panel {
+            justify-content: center;
+        }
+
+        .explore-panel .panel-title {
+            font-size: 28px;
+        }
+
+        .explore-stat {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .explore-num {
+            font-family: var(--font-display);
+            font-size: 66px;
+            font-weight: 650;
+            line-height: .95;
+            letter-spacing: -.038em;
+            color: var(--cyan);
+        }
+
+        .explore-sub {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .explore-sub em {
+            font-style: normal;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--white-faint);
+        }
+
+        .explore-line {
+            margin-top: 8px;
+            font-size: 21.5px;
+            line-height: 1.4;
+            font-weight: 500;
+            color: rgba(234, 247, 248, .8);
+        }
+
+        .explore-line strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .split-bar {
+            display: flex;
+            gap: 4px;
+            height: 10px;
+            margin-top: 14px;
+        }
+
+        .split-bar span {
+            display: block;
+            height: 100%;
+            border-radius: 99px;
+        }
+
+        .split-bar span:first-child {
+            flex: 20;
+            background: var(--cyan);
+        }
+
+        .split-bar span:last-child {
+            flex: 31;
+            background: rgba(255, 255, 255, .2);
+        }
+
+        .split-legend {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 7px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            line-height: 1.2;
+            letter-spacing: .02em;
+            color: var(--white-faint);
+        }
+
+        .explore-accent {
+            margin-top: 13px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, .11);
+            font-size: 20.5px;
+            color: #cfe6e9;
+        }
+
+        .explore-accent strong {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        /* ============================================================
+           10. SLIDE 5 — DESCRIPTIVE STATISTICS
+           Left: vertical Likert distribution. Right: four summary
+           tiles + interpretation + actions when stuck in class.
+           ============================================================ */
+        .s5-body {
+            display: grid;
+            grid-template-columns: 966px 1fr;
+            gap: 30px;
+            min-height: 0;
+        }
+
+        .likert-card {
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 34px 38px 28px;
+        }
+
+        .likert-card .chart-title {
+            font-size: 30px;
+        }
+
+        .likert-chart {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 8px;
+        }
+
+        .likert-plot {
+            position: relative;
+            height: 456px;
+            display: flex;
+            align-items: flex-end;
+            gap: 30px;
+            padding: 0 26px;
+            border-bottom: 1px solid #cbd9dc;
+            background-image: linear-gradient(to top, rgba(11, 28, 36, .07) 1px, transparent 1px);
+            background-size: 100% 33.3333%;
+        }
+
+        .likert-col {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .vbar {
+            width: 106px;
+            max-width: 76%;
+            height: var(--h, 0%);
+            border-radius: 9px 9px 2px 2px;
+            background: var(--c, var(--teal));
+            transform-origin: bottom center;
+            transform: scaleY(0);
+            transition: transform 1s var(--ease-out-expo);
+            transition-delay: calc(.34s + var(--row, 0) * .09s);
+        }
+
+        .slide.visible .vbar {
+            transform: scaleY(1);
+        }
+
+        .slide:not(.visible) .vbar {
+            transition: none;
+        }
+
+        .vbar--zero {
+            height: 3px;
+            border-radius: 99px;
+            background: #cbd5e1;
+        }
+
+        .vbar-value {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: calc(var(--h, 0%) + 12px);
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 22px;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .likert-col.zero .vbar-value {
+            bottom: 13px;
+            color: var(--faint);
+        }
+
+        .likert-labels {
+            display: flex;
+            gap: 30px;
+            padding: 14px 26px 0;
+        }
+
+        .likert-labels span {
+            flex: 1;
+            text-align: center;
+            font-size: 22px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: var(--text-2);
+        }
+
+        .likert-note {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.4;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .likert-note strong {
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        .s5-side {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 0;
+        }
+
+        .s5-stats {
+            flex: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            height: 178px;
+        }
+
+        .stat-tile {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px 18px 20px;
+            border-radius: var(--r-md);
+        }
+
+        .stat-tile--dark {
+            color: #fff;
+            background:
+                radial-gradient(200px 150px at 100% 0%, rgba(0, 194, 209, .22), transparent 70%),
+                linear-gradient(150deg, #0d2229 0%, #071216 100%);
+            border: 1px solid rgba(0, 194, 209, .24);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 650;
+            line-height: .95;
+            letter-spacing: -.038em;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .stat-tile--dark .stat-num {
+            color: var(--cyan);
+        }
+
+        .stat-label {
+            margin-top: 8px;
+            font-size: 20px;
+            line-height: 1.2;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .stat-tile--dark .stat-label {
+            color: var(--white-muted);
+        }
+
+        .s5-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 26px 30px;
+        }
+
+        .s5-panel .panel-title {
+            font-size: 29px;
+        }
+
+        .s5-panel .panel-text {
+            margin-top: 10px;
+            font-size: 22px;
+            line-height: 1.5;
+            font-weight: 500;
+            color: var(--text-2);
+        }
+
+        .s5-panel .panel-text em {
+            font-style: italic;
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .s5-panel--interpret { flex: 1.05; }
+        .s5-panel--actions { flex: 1.15; }
+
+        .s5-panel--actions .bullet-list {
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .s5-panel--actions .bullet-list li {
+            font-size: 21.5px;
+        }
+
+        /* ============================================================
+           11. SLIDES 7 & 8 — BARRIERS + SUPPORT & RECOMMENDATIONS
+           Left: single-choice horizontal bars. Right: stacked insight
+           cards, with the closing card set in dark ink.
+           ============================================================ */
+        .s7-body,
+        .s8-body {
+            display: grid;
+            grid-template-columns: 1020px 1fr;
+            gap: 30px;
+            min-height: 0;
+        }
+
+        .bar-card {
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 34px 36px 26px;
+        }
+
+        .bar-card .chart-title {
+            font-size: 30px;
+        }
+
+        .bar-list {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 10px;
+            padding: 14px 0 10px;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 348px 1fr 122px;
+            align-items: center;
+            gap: 20px;
+            min-height: 38px;
+        }
+
+        .bar-label {
+            font-size: 23px;
+            line-height: 1.24;
+            font-weight: 600;
+            color: var(--text-2);
+        }
+
+        .bar-track {
+            height: 28px;
+            border-radius: 8px;
+            background: var(--track);
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            width: var(--w, 0%);
+            height: 100%;
+            border-radius: 8px;
+            background: var(--bar-color, var(--cyan));
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform .95s var(--ease-out-expo);
+            transition-delay: calc(.32s + var(--row, 0) * .075s);
+        }
+
+        .slide.visible .bar-fill {
+            transform: scaleX(1);
+        }
+
+        .bar-value {
+            font-family: var(--font-mono);
+            font-size: 21px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            color: var(--ink);
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bar-value small {
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: var(--muted);
+        }
+
+        .bar-note {
+            margin-top: 8px;
+            padding-top: 15px;
+            border-top: 1px solid var(--line-soft);
+            font-size: 20px;
+            line-height: 1.42;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .bar-note strong {
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        .s7-side,
+        .s8-side {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 0;
+        }
+
+        .insight-card {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 26px 30px;
+        }
+
+        .insight-card .panel-title {
+            font-size: 30px;
+        }
+
+        .insight-body {
+            margin-top: 10px;
+            font-size: 22.5px;
+            line-height: 1.48;
+            font-weight: 500;
+            color: var(--text-2);
+        }
+
+        .panel--dark .insight-body {
+            color: rgba(234, 247, 248, .84);
+        }
+
+        .insight-card .bullet-list {
+            gap: 11px;
+            margin-top: 16px;
+        }
+
+        .insight-card .bullet-list li {
+            font-size: 22px;
+        }
+
+        /* ============================================================
+           12. SLIDE 9 — SUMMARY & CLOSING
+           Four dark-glass metric cards, then a centered thank-you.
+           ============================================================ */
+        .closing-body {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-grid {
+            flex: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .sum-card {
+            position: relative;
+            overflow: hidden;
+            min-height: 246px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px 30px 26px;
+            border-radius: 26px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, .078), rgba(255, 255, 255, .028));
+            border: 1px solid rgba(255, 255, 255, .12);
+            box-shadow: 0 24px 50px -36px rgba(0, 0, 0, .6);
+        }
+
+        .sum-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0, 194, 209, .8), transparent 72%);
+            opacity: .7;
+        }
+
+        .sum-card::after {
+            content: '';
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0, 194, 209, .6);
+            box-shadow: 0 0 0 5px rgba(0, 194, 209, .09);
+        }
+
+        .sum-idx {
+            position: absolute;
+            top: 24px;
+            left: 30px;
+            font-family: var(--font-mono);
+            font-size: 15.5px;
+            letter-spacing: .1em;
+            color: rgba(255, 255, 255, .36);
+        }
+
+        .sum-num {
+            margin-bottom: 20px;
+            font-family: var(--font-display);
+            font-size: 68px;
+            font-weight: 650;
+            line-height: .95;
+            letter-spacing: -.04em;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+
+        .sum-num .unit {
+            font-size: 38px;
+            font-weight: 600;
+            letter-spacing: -.015em;
+            color: #8fe1e8;
+        }
+
+        .sum-label {
+            font-family: var(--font-display);
+            font-size: 27px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -.012em;
+            color: #fff;
+        }
+
+        .sum-desc {
+            margin-top: 8px;
+            font-size: 21px;
+            line-height: 1.4;
+            font-weight: 500;
+            color: var(--white-muted);
+        }
+
+        .summary-divider {
+            flex: none;
+            height: 1px;
+            margin-top: 46px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .17) 16%, rgba(255, 255, 255, .17) 84%, transparent);
+        }
+
+        .closing-block {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 8px;
+        }
+
+        .closing-title {
+            padding-left: .07em;
+            font-family: var(--font-display);
+            font-size: 100px;
+            font-weight: 650;
+            line-height: .95;
+            letter-spacing: .07em;
+            color: #f7fbfb;
+        }
+
+        .closing-title .hl {
+            color: var(--cyan);
+        }
+
+        .closing-sub {
+            margin-top: 22px;
+            font-size: 31px;
+            line-height: 1.3;
+            font-weight: 500;
+            color: #d7e8eb;
+        }
+
+        .closing-foot {
+            margin-top: 12px;
+            font-size: 20px;
+            line-height: 1.4;
+            font-weight: 500;
+            letter-spacing: .012em;
+            color: var(--white-faint);
+        }
+
+        /* ============================================================
+           13. REDUCED MOTION, PRINT, AND RESPONSIVE CHROME
+           Slide content never reflows; only fixed browser chrome
+           adapts on narrow screens.
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+
+            .slide:not(.visible) .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .title-accent { transform: scaleX(1) !important; transition: none !important; }
+            .dot { opacity: 1 !important; transform: translate(-50%, -50%) scale(1) !important; transition: none !important; }
+            .hbar-fill, .bar-fill, .stack-seg { transform: scaleX(1) !important; transition: none !important; }
+            .vbar { transform: scaleY(1) !important; transition: none !important; }
+            .map-orbit { animation: none !important; }
+            .deck-controls { transition: none !important; }
+        }
+
+        @media print {
+            .edit-hotzone,
+            .edit-toggle,
+            .edit-bar {
+                display: none !important;
+            }
+
+            .slide--light::before,
+            .slide--light::after,
+            .slide--dark::before {
+                display: none;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .hbar-fill, .bar-fill, .stack-seg { transform: scaleX(1) !important; }
+            .vbar { transform: scaleY(1) !important; }
+            .dot { opacity: 1 !important; transform: translate(-50%, -50%) scale(1) !important; }
+        }
+
+        @media (max-width: 640px) {
+            .deck-controls {
+                bottom: 14px;
+                padding: 5px 6px;
+                gap: 2px;
+            }
+
+            .ctrl-progress {
+                display: none;
+            }
+
+            .edit-toggle {
+                top: 12px;
+                left: 12px;
+            }
+
+            .edit-bar {
+                top: 60px;
+                left: 12px;
+                right: 12px;
+                height: auto;
+                min-height: 38px;
+                padding: 8px 10px;
+                flex-wrap: wrap;
+                white-space: normal;
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================================
+         FIXED 16:9 DECK VIEWPORT + STAGE
+         Every slide is authored at 1920×1080 and scaled as a whole.
+         ============================================================ -->
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage" aria-roledescription="carousel" aria-label="Presentasi Preferensi, Kebiasaan, dan Persepsi Efektivitas Metode Belajar Mandiri Mahasiswa UII">
+
+            <!-- ========================================================
+                 SLIDE 1 — COVER
+                 ======================================================== -->
+            <section class="slide slide--dark title-slide active visible" id="slide-1" role="group" aria-roledescription="slide" aria-label="Slide 1 dari 9: Sampul" data-title="Sampul" aria-hidden="false">
+                <div class="slide-inner">
+                    <div class="title-top reveal" style="--delay:.04s">
+                        <span>Kelompok Rifqi • Probabilitas dan Statistika</span>
+                        <span class="date">Desember 2026</span>
+                    </div>
+
+                    <div class="title-grid">
+                        <div class="title-copy">
+                            <div class="title-accent" aria-hidden="true"></div>
+                            <h1>
+                                <span class="line reveal" style="--delay:.12s">Preferensi, Kebiasaan,</span>
+                                <span class="line reveal" style="--delay:.19s">dan Persepsi Efektivitas</span>
+                                <span class="line reveal" style="--delay:.26s">Metode <span class="hl">Belajar Mandiri</span></span>
+                                <span class="line reveal" style="--delay:.33s">Mahasiswa UII</span>
+                            </h1>
+                            <p class="title-sub reveal" style="--delay:.4s">Laporan Analisis Hasil Survei Kuantitatif dan Kualitatif (N = 51 Responden)</p>
+                        </div>
+
+                        <!-- Each dot is one respondent, colored by effectiveness score (generated by JS) -->
+                        <div class="map-wrap reveal" style="--delay:.26s">
+                            <div class="respondent-map" role="img" aria-label="Peta 51 responden berdasarkan skor efektivitas belajar: 1 responden skor 1, 9 responden skor 3, 16 responden skor 4, dan 25 responden skor 5.">
+                                <div class="map-stage">
+                                    <span class="map-corner map-corner--left">Skor efektivitas 1–5</span>
+                                    <span class="map-corner map-corner--right">N = 51</span>
+                                    <div class="map-ring map-ring--1"></div>
+                                    <div class="map-ring map-ring--2"></div>
+                                    <div class="map-ring map-ring--3"></div>
+                                    <div class="map-orbit"></div>
+                                    <div class="map-cross"></div>
+                                    <div class="map-dots" id="respondentDots"></div>
+                                </div>
+                            </div>
+                            <div class="map-meta">
+                                <div class="map-count">
+                                    <span class="map-big">51</span>
+                                    <span class="map-word">responden</span>
+                                </div>
+                                <div class="map-legend">
+                                    <span class="map-legend-title">Skor efektivitas</span>
+                                    <div class="map-legend-items" aria-hidden="true">
+                                        <span><i style="width:8px;height:8px;background:#dbe8ea;"></i>1</span>
+                                        <span><i style="width:8px;height:8px;background:#38bdf8;"></i>3</span>
+                                        <span><i style="width:9px;height:9px;background:#10a4ad;"></i>4</span>
+                                        <span><i style="width:10px;height:10px;background:#00c2d1;"></i>5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="title-foot reveal" style="--delay:.52s">
+                        <div class="team">
+                            <div>
+                                <span class="author-name">Muhammad Rifqi Naufal N.</span>
+                                <span class="author-id">25524002</span>
+                            </div>
+                            <div>
+                                <span class="author-name">Dea Sheilla Handayani</span>
+                                <span class="author-id">25524073</span>
+                            </div>
+                            <div>
+                                <span class="author-name">Royya</span>
+                                <span class="author-id">25524069</span>
+                            </div>
+                            <div>
+                                <span class="author-name">Rizki Prayogi</span>
+                                <span class="author-id">22524072</span>
+                            </div>
+                        </div>
+                        <div class="brand-meta">Universitas Islam Indonesia<br>Data Teranonimisasi</div>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 2 — CONTEXT & METHODOLOGY
+                 ======================================================== -->
+            <section class="slide slide--light" id="slide-2" role="group" aria-roledescription="slide" aria-label="Slide 2 dari 9: Latar Belakang, Tujuan dan Desain Survei" data-title="Konteks &amp; Metodologi" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">01</span><span class="slash">/</span><span>Konteks &amp; Metodologi</span></div>
+                            <div class="tracker reveal" data-current="1" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Latar Belakang, Tujuan &amp; Desain Survei</h2>
+                    </header>
+
+                    <div class="slide-body s2-body">
+                        <div class="brief-sheet panel reveal" style="--delay:.16s">
+                            <article class="brief-row">
+                                <span class="brief-index">01</span>
+                                <div class="brief-copy">
+                                    <h3>Latar Belakang</h3>
+                                    <p>Preferensi dan kendala belajar tiap mahasiswa berbeda.</p>
+                                </div>
+                            </article>
+                            <article class="brief-row">
+                                <span class="brief-index">02</span>
+                                <div class="brief-copy">
+                                    <h3>Peran Belajar Mandiri</h3>
+                                    <p>Penentu utama kedalaman pemahaman materi perkuliahan.</p>
+                                </div>
+                            </article>
+                            <article class="brief-row">
+                                <span class="brief-index">03</span>
+                                <div class="brief-copy">
+                                    <h3>Tujuan Survei</h3>
+                                    <p>Memetakan kebiasaan, efektivitas, kendala, dan dukungan.</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="s2-side">
+                            <div class="s2-stats">
+                                <div class="stat-hero stat-hero--ink reveal" style="--delay:.22s">
+                                    <i class="stat-hero-mark" aria-hidden="true">N</i>
+                                    <span class="stat-hero-num">51</span>
+                                    <span class="stat-hero-label">Total Responden</span>
+                                </div>
+                                <div class="stat-hero stat-hero--teal reveal" style="--delay:.28s">
+                                    <span class="stat-hero-num">7 Hari</span>
+                                    <span class="stat-hero-label">14–20 Des 2026</span>
+                                </div>
+                            </div>
+
+                            <div class="variables-panel panel reveal" style="--delay:.34s">
+                                <h3 class="panel-heading">Variabel &amp; Skala Pengukuran</h3>
+                                <ul class="variable-list">
+                                    <li>
+                                        <span class="v-type v-type--cyan">Nominal</span>
+                                        <span class="v-desc">Fakultas, metode, hambatan, dukungan.</span>
+                                    </li>
+                                    <li>
+                                        <span class="v-type v-type--teal">Ordinal</span>
+                                        <span class="v-desc">Frekuensi aktivitas, durasi belajar.</span>
+                                    </li>
+                                    <li>
+                                        <span class="v-type v-type--sky">Interval</span>
+                                        <span class="v-desc"><strong>Likert 1–5:</strong> Skor efektivitas belajar.</span>
+                                    </li>
+                                    <li>
+                                        <span class="v-type v-type--slate">Kualitatif</span>
+                                        <span class="v-desc">Tema jawaban terbuka terparafrasa.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.56s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Universitas Islam Indonesia</span><span class="dot-sep"></span><span class="page">02 / 09</span>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 3 — DEMOGRAPHICS & STUDY DURATION
+                 Bar lengths are relative to each chart's own maximum.
+                 ======================================================== -->
+            <section class="slide slide--light" id="slide-3" role="group" aria-roledescription="slide" aria-label="Slide 3 dari 9: Profil Responden dan Durasi Belajar" data-title="Demografi &amp; Durasi" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">02</span><span class="slash">/</span><span>Demografi &amp; Durasi (N = 51)</span></div>
+                            <div class="tracker reveal" data-current="2" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Profil Responden &amp; Durasi Belajar</h2>
+                    </header>
+
+                    <div class="slide-body s3-body">
+                        <div class="kpi-row">
+                            <div class="kpi-card panel reveal" style="--delay:.14s">
+                                <span class="kpi-idx">01</span>
+                                <span class="kpi-num">86,3%</span>
+                                <span class="kpi-cap">FTI (44 orang) mendominasi sampel</span>
+                            </div>
+                            <div class="kpi-card panel reveal" style="--delay:.2s">
+                                <span class="kpi-idx">02</span>
+                                <span class="kpi-num">47,1%</span>
+                                <span class="kpi-cap">Angkatan 2025 (24 orang)</span>
+                            </div>
+                            <div class="kpi-card panel reveal" style="--delay:.26s">
+                                <span class="kpi-idx">03</span>
+                                <span class="kpi-num">39,2%</span>
+                                <span class="kpi-cap">Belajar 3–&lt;6 jam/minggu (20 orang)</span>
+                            </div>
+                        </div>
+
+                        <div class="mini-charts">
+                            <div class="mini-chart panel reveal" style="--delay:.3s">
+                                <h3 class="mini-chart-title">Sebaran Fakultas</h3>
+                                <div class="hbar-list">
+                                    <div class="hbar-row" style="--w:100%; --bar-color:var(--cyan); --row:0;"><span class="hbar-label">FTI</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">44</span></div>
+                                    <div class="hbar-row" style="--w:9.09%; --bar-color:var(--teal); --row:1;"><span class="hbar-label">FMIPA</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">4</span></div>
+                                    <div class="hbar-row" style="--w:2.27%; --bar-color:var(--ink); --row:2;"><span class="hbar-label">FK</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">1</span></div>
+                                    <div class="hbar-row" style="--w:2.27%; --bar-color:#334155; --row:3;"><span class="hbar-label">FTDI</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">1</span></div>
+                                    <div class="hbar-row" style="--w:2.27%; --bar-color:#64748B; --row:4;"><span class="hbar-label">FBE</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">1</span></div>
+                                </div>
+                                <p class="mini-note">FH, FP, FISB, FIAI = 0 responden.</p>
+                            </div>
+
+                            <div class="mini-chart panel reveal" style="--delay:.36s">
+                                <h3 class="mini-chart-title">Sebaran Angkatan</h3>
+                                <div class="hbar-list">
+                                    <div class="hbar-row" style="--w:100%; --bar-color:var(--cyan); --row:0;"><span class="hbar-label">2025</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">24</span></div>
+                                    <div class="hbar-row" style="--w:41.67%; --bar-color:var(--teal); --row:1;"><span class="hbar-label">≤2022</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">10</span></div>
+                                    <div class="hbar-row" style="--w:33.33%; --bar-color:var(--ink); --row:2;"><span class="hbar-label">2024</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">8</span></div>
+                                    <div class="hbar-row" style="--w:20.83%; --bar-color:#334155; --row:3;"><span class="hbar-label">2023</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">5</span></div>
+                                    <div class="hbar-row" style="--w:16.67%; --bar-color:#64748B; --row:4;"><span class="hbar-label">2026</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">4</span></div>
+                                </div>
+                                <p class="mini-note">Sampel terkonsentrasi pada angkatan 2025.</p>
+                            </div>
+
+                            <div class="mini-chart panel reveal" style="--delay:.42s">
+                                <h3 class="mini-chart-title">Durasi Belajar / Minggu</h3>
+                                <div class="hbar-list">
+                                    <div class="hbar-row" style="--w:100%; --bar-color:var(--cyan); --row:0;"><span class="hbar-label">3–&lt;6 jam</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">20</span></div>
+                                    <div class="hbar-row" style="--w:75%; --bar-color:var(--teal); --row:1;"><span class="hbar-label">&lt;3 jam</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">15</span></div>
+                                    <div class="hbar-row" style="--w:35%; --bar-color:var(--ink); --row:2;"><span class="hbar-label">6–&lt;10 jam</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">7</span></div>
+                                    <div class="hbar-row" style="--w:35%; --bar-color:#334155; --row:3;"><span class="hbar-label">≥10 jam</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">7</span></div>
+                                    <div class="hbar-row" style="--w:10%; --bar-color:#64748B; --row:4;"><span class="hbar-label">Tidak belajar</span><div class="hbar-track"><div class="hbar-fill"></div></div><span class="hbar-value">2</span></div>
+                                </div>
+                                <p class="mini-note">68,6% belajar mandiri &lt;6 jam/minggu.</p>
+                            </div>
+                        </div>
+
+                        <p class="limitation reveal" style="--delay:.48s">
+                            <strong>Catatan Keterbatasan:</strong>
+                            <span>Distribusi responden tidak merata (86,3% FTI, 47,1% angkatan 2025). Hasil survei belum dapat digeneralisasi mewakili seluruh populasi mahasiswa UII.</span>
+                        </p>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.6s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Universitas Islam Indonesia</span><span class="dot-sep"></span><span class="page">03 / 09</span>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 4 — IN-CLASS DYNAMICS
+                 Stacked segments use exact respondent counts (N = 51)
+                 as flex-grow values, so widths are mathematically exact.
+                 ======================================================== -->
+            <section class="slide slide--light" id="slide-4" role="group" aria-roledescription="slide" aria-label="Slide 4 dari 9: Kebiasaan dan Preferensi Belajar di Kelas" data-title="Dinamika di Kelas" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">03</span><span class="slash">/</span><span>Dinamika di Kelas (N = 51)</span></div>
+                            <div class="tracker reveal" data-current="3" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Kebiasaan &amp; Preferensi Belajar di Kelas</h2>
+                    </header>
+
+                    <div class="slide-body s4-body">
+                        <div class="stack-card panel reveal" style="--delay:.14s">
+                            <div class="chart-head">
+                                <h3 class="chart-title">Frekuensi 6 Aktivitas Belajar di Kelas <span class="tag">100% Stacked</span></h3>
+                                <div class="legend" aria-label="Legenda kategori frekuensi">
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#CBD5E1;"></i>Tidak Pernah</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#94A3B8;"></i>Jarang</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#38BDF8;"></i>Kadang</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#008B9A;"></i>Sering</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#071216;"></i>Sangat Sering</span>
+                                </div>
+                            </div>
+
+                            <div class="stack-list">
+                                <div class="stack-row" style="--row:0;">
+                                    <span class="stack-label">Membuat catatan bahasa sendiri</span>
+                                    <div class="stack-track" role="img" aria-label="Membuat catatan bahasa sendiri: Tidak Pernah 3, Jarang 1, Kadang 11, Sering 25, Sangat Sering 11 responden.">
+                                        <span class="stack-seg" style="--n:3; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:1; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:11; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:25; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:11; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>70,6%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:1;">
+                                    <span class="stack-label">Merangkum poin penting materi</span>
+                                    <div class="stack-track" role="img" aria-label="Merangkum poin penting materi: Tidak Pernah 1, Jarang 2, Kadang 15, Sering 20, Sangat Sering 13 responden.">
+                                        <span class="stack-seg" style="--n:1; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:2; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:15; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:20; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:13; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>64,7%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:2;">
+                                    <span class="stack-label">Memeriksa kembali pemahaman</span>
+                                    <div class="stack-track" role="img" aria-label="Memeriksa kembali pemahaman: Tidak Pernah 2, Jarang 4, Kadang 15, Sering 20, Sangat Sering 10 responden.">
+                                        <span class="stack-seg" style="--n:2; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:4; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:15; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:20; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:10; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>58,8%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:3;">
+                                    <span class="stack-label">Mengerjakan contoh soal mandiri</span>
+                                    <div class="stack-track" role="img" aria-label="Mengerjakan contoh soal mandiri: Tidak Pernah 1, Jarang 6, Kadang 17, Sering 15, Sangat Sering 12 responden.">
+                                        <span class="stack-seg" style="--n:1; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:6; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:17; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:15; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:12; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>52,9%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:4;">
+                                    <span class="stack-label">Menghubungkan materi lama</span>
+                                    <div class="stack-track" role="img" aria-label="Menghubungkan materi lama: Tidak Pernah 2, Jarang 8, Kadang 15, Sering 15, Sangat Sering 11 responden.">
+                                        <span class="stack-seg" style="--n:2; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:8; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:15; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:15; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:11; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>51,0%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:5;">
+                                    <span class="stack-label">Menyusun pertanyaan materi</span>
+                                    <div class="stack-track" role="img" aria-label="Menyusun pertanyaan materi: Tidak Pernah 5, Jarang 13, Kadang 22, Sering 7, Sangat Sering 4 responden.">
+                                        <span class="stack-seg" style="--n:5; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:13; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:22; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:7; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:4; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>21,6%</strong> <span>aktif*</span></span>
+                                </div>
+                            </div>
+
+                            <p class="chart-note">*Gabungan kategori Sering + Sangat Sering dari N = 51 responden.</p>
+                        </div>
+
+                        <div class="three-cards">
+                            <div class="panel reveal" style="--delay:.26s">
+                                <h3 class="panel-title">Paling Membantu di Kelas <span class="title-tag">(Multiple Choice)</span></h3>
+                                <ul class="bullet-list">
+                                    <li><strong>Catatan sendiri:</strong> 35 pilihan (68,6%).</li>
+                                    <li><strong>Contoh soal mandiri:</strong> 34 pilihan (66,7%).</li>
+                                    <li><strong>Rangkum poin penting:</strong> 32 pilihan (62,7%).</li>
+                                    <li><strong>Cek pemahaman:</strong> 20 pilihan (39,2%).</li>
+                                </ul>
+                            </div>
+                            <div class="panel reveal" style="--delay:.32s">
+                                <h3 class="panel-title">Kendala Utama di Kelas <span class="title-tag">(Single Choice)</span></h3>
+                                <ul class="bullet-list">
+                                    <li><strong>Penyampaian terlalu cepat:</strong> 10 (19,6%).</li>
+                                    <li><strong>Sulit berkonsentrasi:</strong> 10 (19,6%).</li>
+                                    <li><strong>Waktu terbatas:</strong> 8 (15,7%).</li>
+                                    <li><strong>Pilih poin penting / lelah:</strong> 7 (13,7%).</li>
+                                </ul>
+                            </div>
+                            <div class="panel panel--dark reveal" style="--delay:.38s">
+                                <h3 class="panel-title">Pemicu Belajar Mandiri <span class="title-tag">(Kualitatif)</span></h3>
+                                <ul class="bullet-list">
+                                    <li>Penjelasan dosen cepat atau pasif.</li>
+                                    <li>Materi baru dan padat sekaligus.</li>
+                                    <li>Hilang fokus, lapar, atau lelah.</li>
+                                    <li>Evaluasi ujian atau nilai UTS rendah.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.6s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Universitas Islam Indonesia</span><span class="dot-sep"></span><span class="page">04 / 09</span>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 5 — DESCRIPTIVE STATISTICS
+                 Likert bars are scaled to a 30-count gridline ceiling
+                 (count / 30): 1, 0, 9, 16, 25.
+                 ======================================================== -->
+            <section class="slide slide--light" id="slide-5" role="group" aria-roledescription="slide" aria-label="Slide 5 dari 9: Analisis Efektivitas Belajar di Kelas" data-title="Statistik Deskriptif" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">04</span><span class="slash">/</span><span>Statistik Deskriptif (N = 51)</span></div>
+                            <div class="tracker reveal" data-current="4" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Analisis Efektivitas Belajar di Kelas</h2>
+                    </header>
+
+                    <div class="slide-body s5-body">
+                        <div class="likert-card panel reveal" style="--delay:.16s">
+                            <div class="chart-head">
+                                <h3 class="chart-title">Distribusi Skor Efektivitas <span class="tag">Skala Likert 1–5</span></h3>
+                            </div>
+
+                            <div class="likert-chart">
+                                <div class="likert-plot" role="img" aria-label="Distribusi skor efektivitas: Skor 1 sebanyak 1 responden, Skor 2 sebanyak 0, Skor 3 sebanyak 9, Skor 4 sebanyak 16, dan Skor 5 sebanyak 25 responden.">
+                                    <div class="likert-col" style="--h:3.33%; --c:#CBD5E1; --row:0;">
+                                        <span class="vbar-value">1</span>
+                                        <div class="vbar"></div>
+                                    </div>
+                                    <div class="likert-col zero" style="--h:0%; --c:#E2E8F0; --row:1;">
+                                        <span class="vbar-value">0</span>
+                                        <div class="vbar vbar--zero"></div>
+                                    </div>
+                                    <div class="likert-col" style="--h:30%; --c:#38BDF8; --row:2;">
+                                        <span class="vbar-value">9</span>
+                                        <div class="vbar"></div>
+                                    </div>
+                                    <div class="likert-col" style="--h:53.33%; --c:#008B9A; --row:3;">
+                                        <span class="vbar-value">16</span>
+                                        <div class="vbar"></div>
+                                    </div>
+                                    <div class="likert-col" style="--h:83.33%; --c:#071216; --row:4;">
+                                        <span class="vbar-value">25</span>
+                                        <div class="vbar"></div>
+                                    </div>
+                                </div>
+                                <div class="likert-labels" aria-hidden="true">
+                                    <span>Skor 1</span>
+                                    <span>Skor 2</span>
+                                    <span>Skor 3</span>
+                                    <span>Skor 4</span>
+                                    <span>Skor 5</span>
+                                </div>
+                            </div>
+
+                            <p class="likert-note"><strong>80,4%</strong> responden (41 orang) menilai efektivitas tinggi (skor 4 &amp; 5).</p>
+                        </div>
+
+                        <div class="s5-side">
+                            <div class="s5-stats">
+                                <div class="stat-tile stat-tile--dark reveal" style="--delay:.22s">
+                                    <span class="stat-num">4,25</span>
+                                    <span class="stat-label">Mean</span>
+                                </div>
+                                <div class="stat-tile panel reveal" style="--delay:.26s">
+                                    <span class="stat-num">4,00</span>
+                                    <span class="stat-label">Median</span>
+                                </div>
+                                <div class="stat-tile panel reveal" style="--delay:.3s">
+                                    <span class="stat-num">5</span>
+                                    <span class="stat-label">Modus</span>
+                                </div>
+                                <div class="stat-tile panel reveal" style="--delay:.34s">
+                                    <span class="stat-num">0,91</span>
+                                    <span class="stat-label">Std Dev (s)</span>
+                                </div>
+                            </div>
+
+                            <div class="s5-panel s5-panel--interpret panel reveal" style="--delay:.36s">
+                                <h3 class="panel-title">Interpretasi Statistik</h3>
+                                <p class="panel-text">Distribusi condong ke kanan (<em>negatively skewed</em>). Sebaran data moderat (s = 0,91; populasi σ = 0,90) menunjukkan persepsi positif yang relatif konsisten.</p>
+                            </div>
+
+                            <div class="s5-panel s5-panel--actions panel reveal" style="--delay:.42s">
+                                <h3 class="panel-title">Tindakan Saat Kesulitan di Kelas</h3>
+                                <ul class="bullet-list">
+                                    <li><strong>Digital &amp; AI:</strong> Cari analogi di AI atau YouTube.</li>
+                                    <li><strong>Teman sebaya:</strong> Diskusi dan validasi konsep.</li>
+                                    <li><strong>Catatan mandiri:</strong> Tandai bagian sulit untuk diulas.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.6s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Universitas Islam Indonesia</span><span class="dot-sep"></span><span class="page">05 / 09</span>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 6 — OUT-OF-CLASS EXPLORATION
+                 Seven stacked activity rows; middle insight card shows
+                 the 39.2% exploration rate and score distribution.
+                 ======================================================== -->
+            <section class="slide slide--light" id="slide-6" role="group" aria-roledescription="slide" aria-label="Slide 6 dari 9: Pola Belajar di Luar Kelas" data-title="Eksplorasi Mandiri" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">05</span><span class="slash">/</span><span>Eksplorasi Mandiri (N = 51)</span></div>
+                            <div class="tracker reveal" data-current="5" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Pola Belajar di Luar Kelas</h2>
+                    </header>
+
+                    <div class="slide-body s6-body">
+                        <div class="stack-card panel reveal" style="--delay:.14s">
+                            <div class="chart-head">
+                                <h3 class="chart-title">Frekuensi 7 Aktivitas di Luar Kelas <span class="tag">100% Stacked</span></h3>
+                                <div class="legend" aria-label="Legenda kategori frekuensi">
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#CBD5E1;"></i>Tidak Pernah</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#94A3B8;"></i>Jarang</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#38BDF8;"></i>Kadang</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#008B9A;"></i>Sering</span>
+                                    <span class="legend-item"><i class="legend-swatch" style="background:#071216;"></i>Sangat Sering</span>
+                                </div>
+                            </div>
+
+                            <div class="stack-list">
+                                <div class="stack-row" style="--row:0;">
+                                    <span class="stack-label">Membuat rangkuman/catatan</span>
+                                    <div class="stack-track" role="img" aria-label="Membuat rangkuman atau catatan: Jarang 7, Kadang 19, Sering 19, Sangat Sering 6 responden.">
+                                        <span class="stack-seg" style="--n:7; --c:#94A3B8; --seg:0;"></span><span class="stack-seg" style="--n:19; --c:#38BDF8; --seg:1;"></span><span class="stack-seg" style="--n:19; --c:#008B9A; --seg:2;"></span><span class="stack-seg" style="--n:6; --c:#071216; --seg:3;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>49,0%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:1;">
+                                    <span class="stack-label">Berdiskusi / belajar bersama</span>
+                                    <div class="stack-track" role="img" aria-label="Berdiskusi atau belajar bersama: Tidak Pernah 2, Jarang 6, Kadang 20, Sering 15, Sangat Sering 8 responden.">
+                                        <span class="stack-seg" style="--n:2; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:6; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:20; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:15; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:8; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>45,1%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:2;">
+                                    <span class="stack-label">Menonton video pembelajaran</span>
+                                    <div class="stack-track" role="img" aria-label="Menonton video pembelajaran: Tidak Pernah 1, Jarang 3, Kadang 25, Sering 16, Sangat Sering 6 responden.">
+                                        <span class="stack-seg" style="--n:1; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:3; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:25; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:16; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:6; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>43,1%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:3;">
+                                    <span class="stack-label">Mengerjakan latihan soal</span>
+                                    <div class="stack-track" role="img" aria-label="Mengerjakan latihan soal: Jarang 7, Kadang 22, Sering 14, Sangat Sering 8 responden.">
+                                        <span class="stack-seg" style="--n:7; --c:#94A3B8; --seg:0;"></span><span class="stack-seg" style="--n:22; --c:#38BDF8; --seg:1;"></span><span class="stack-seg" style="--n:14; --c:#008B9A; --seg:2;"></span><span class="stack-seg" style="--n:8; --c:#071216; --seg:3;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>43,1%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:4;">
+                                    <span class="stack-label">Menguji pemahaman mandiri</span>
+                                    <div class="stack-track" role="img" aria-label="Menguji pemahaman mandiri: Tidak Pernah 5, Jarang 8, Kadang 17, Sering 14, Sangat Sering 7 responden.">
+                                        <span class="stack-seg" style="--n:5; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:8; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:17; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:14; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:7; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>41,2%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:5;">
+                                    <span class="stack-label">Membaca ulang buku/modul</span>
+                                    <div class="stack-track" role="img" aria-label="Membaca ulang buku atau modul: Tidak Pernah 1, Jarang 8, Kadang 23, Sering 15, Sangat Sering 4 responden.">
+                                        <span class="stack-seg" style="--n:1; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:8; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:23; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:15; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:4; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>37,3%</strong> <span>aktif*</span></span>
+                                </div>
+                                <div class="stack-row" style="--row:6;">
+                                    <span class="stack-label">Praktik atau simulasi mandiri</span>
+                                    <div class="stack-track" role="img" aria-label="Praktik atau simulasi mandiri: Tidak Pernah 2, Jarang 8, Kadang 23, Sering 13, Sangat Sering 5 responden.">
+                                        <span class="stack-seg" style="--n:2; --c:#CBD5E1; --seg:0;"></span><span class="stack-seg" style="--n:8; --c:#94A3B8; --seg:1;"></span><span class="stack-seg" style="--n:23; --c:#38BDF8; --seg:2;"></span><span class="stack-seg" style="--n:13; --c:#008B9A; --seg:3;"></span><span class="stack-seg" style="--n:5; --c:#071216; --seg:4;"></span>
+                                    </div>
+                                    <span class="stack-active"><strong>35,3%</strong> <span>aktif*</span></span>
+                                </div>
+                            </div>
+
+                            <p class="chart-note">*Gabungan kategori Sering + Sangat Sering dari N = 51 responden.</p>
+                        </div>
+
+                        <div class="three-cards">
+                            <div class="panel reveal" style="--delay:.26s">
+                                <h3 class="panel-title">Metode Paling Membantu</h3>
+                                <ul class="bullet-list">
+                                    <li><strong>Latihan soal:</strong> 12 orang (23,5%).</li>
+                                    <li><strong>Diskusi teman:</strong> 10 orang (19,6%).</li>
+                                    <li><strong>Video belajar:</strong> 9 orang (17,6%).</li>
+                                    <li><strong>Rangkuman:</strong> 6 orang (11,8%).</li>
+                                </ul>
+                            </div>
+
+                            <div class="panel panel--dark explore-panel reveal" style="--delay:.32s">
+                                <h3 class="panel-title">Eksplorasi Metode Baru</h3>
+                                <div class="explore-stat">
+                                    <span class="explore-num">39,2%</span>
+                                    <span class="explore-sub">Pernah <em>(n=20)</em></span>
+                                </div>
+                                <p class="explore-line">Belum pernah: 31 orang (60,8%).</p>
+                                <div class="split-bar" aria-hidden="true"><span></span><span></span></div>
+                                <div class="split-legend" aria-hidden="true"><span>20 pernah</span><span>31 belum pernah</span></div>
+                                <p class="explore-line explore-accent">Skor efektif (n=20): 3 (7), 4 (6), 5 (7). <strong>Mean 4,00.</strong></p>
+                            </div>
+
+                            <div class="panel reveal" style="--delay:.38s">
+                                <h3 class="panel-title">Strategi Saat Kesulitan</h3>
+                                <ul class="bullet-list">
+                                    <li>Eksplorasi YouTube &amp; asisten AI.</li>
+                                    <li>Diskusi santai bersama teman.</li>
+                                    <li>Pola jeda 30/5 atau 50/10 menit.</li>
+                                    <li>Pindah suasana &amp; jauhkan gawai.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.6s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Universitas Islam Indonesia</span><span class="dot-sep"></span><span class="page">06 / 09</span>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 7 — BARRIERS TO INDEPENDENT STUDY
+                 Bar widths are relative to the largest category (17).
+                 ======================================================== -->
+            <section class="slide slide--light" id="slide-7" role="group" aria-roledescription="slide" aria-label="Slide 7 dari 9: Pemetaan Kendala Belajar Mandiri" data-title="Hambatan Utama" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">06</span><span class="slash">/</span><span>Hambatan Utama (N = 51)</span></div>
+                            <div class="tracker reveal" data-current="6" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Pemetaan Kendala Belajar Mandiri</h2>
+                    </header>
+
+                    <div class="slide-body s7-body">
+                        <div class="bar-card panel reveal" style="--delay:.16s">
+                            <div class="chart-head">
+                                <h3 class="chart-title">Kesulitan Belajar di Luar Kelas <span class="tag">Single Choice</span></h3>
+                            </div>
+                            <div class="bar-list" role="img" aria-label="Kesulitan belajar di luar kelas: Gangguan media sosial atau gawai 17 responden (33%), kesulitan mengatur waktu 14 (27%), lingkungan kurang kondusif 5 (10%), banyaknya tugas atau kegiatan 4 (8%), sulit paham tanpa bantuan 3 (6%), kurang motivasi atau lainnya 8 (16%).">
+                                <div class="bar-row" style="--w:100%; --bar-color:var(--cyan); --row:0;">
+                                    <span class="bar-label">Gangguan media sosial / gawai</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">17 <small>(33%)</small></span>
+                                </div>
+                                <div class="bar-row" style="--w:82.35%; --bar-color:var(--teal); --row:1;">
+                                    <span class="bar-label">Kesulitan mengatur waktu</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">14 <small>(27%)</small></span>
+                                </div>
+                                <div class="bar-row" style="--w:29.41%; --bar-color:var(--ink); --row:2;">
+                                    <span class="bar-label">Lingkungan kurang kondusif</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">5 <small>(10%)</small></span>
+                                </div>
+                                <div class="bar-row" style="--w:23.53%; --bar-color:#334155; --row:3;">
+                                    <span class="bar-label">Banyaknya tugas/kegiatan</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">4 <small>(8%)</small></span>
+                                </div>
+                                <div class="bar-row" style="--w:17.65%; --bar-color:#64748B; --row:4;">
+                                    <span class="bar-label">Sulit paham tanpa bantuan</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">3 <small>(6%)</small></span>
+                                </div>
+                                <div class="bar-row" style="--w:47.06%; --bar-color:#94A3B8; --row:5;">
+                                    <span class="bar-label">Kurang motivasi / lainnya</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">8 <small>(16%)</small></span>
+                                </div>
+                            </div>
+                            <p class="bar-note"><strong>60,8%</strong> kendala berpusat pada distraksi digital dan manajemen waktu.</p>
+                        </div>
+
+                        <div class="s7-side">
+                            <div class="insight-card panel reveal" style="--delay:.24s">
+                                <div class="panel-kicker">01 · Fokus</div>
+                                <h3 class="panel-title">Distraksi Digital</h3>
+                                <p class="insight-body">Media sosial dan gim memutus fokus belajar mandiri.</p>
+                            </div>
+                            <div class="insight-card panel reveal" style="--delay:.3s">
+                                <div class="panel-kicker">02 · Ritme</div>
+                                <h3 class="panel-title">Manajemen Waktu &amp; Lelah</h3>
+                                <p class="insight-body">Jadwal padat, tugas menumpuk, dan rasa bosan menurunkan konsistensi.</p>
+                            </div>
+                            <div class="insight-card panel panel--dark reveal" style="--delay:.36s">
+                                <div class="panel-kicker">03 · Strategi</div>
+                                <h3 class="panel-title">Strategi Mengatasi Kendala</h3>
+                                <p class="insight-body">Kurangi screen time, pindah lokasi belajar, istirahat sejenak, dan atur jadwal prioritas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.6s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Universitas Islam Indonesia</span><span class="dot-sep"></span><span class="page">07 / 09</span>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 8 — SUPPORT NEEDS & RECOMMENDATIONS
+                 Bar widths are relative to the largest category (18).
+                 ======================================================== -->
+            <section class="slide slide--light" id="slide-8" role="group" aria-roledescription="slide" aria-label="Slide 8 dari 9: Kebutuhan Dukungan dan Rekomendasi" data-title="Implikasi &amp; Solusi" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">07</span><span class="slash">/</span><span>Implikasi &amp; Solusi (N = 51)</span></div>
+                            <div class="tracker reveal" data-current="7" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Kebutuhan Dukungan &amp; Rekomendasi</h2>
+                    </header>
+
+                    <div class="slide-body s8-body">
+                        <div class="bar-card panel reveal" style="--delay:.16s">
+                            <div class="chart-head">
+                                <h3 class="chart-title">Dukungan Paling Dibutuhkan <span class="tag">Single Choice</span></h3>
+                            </div>
+                            <div class="bar-list" role="img" aria-label="Dukungan paling dibutuhkan: Latihan soal dan pembahasan 18 responden, ruang belajar kondusif 10, akses materi lengkap 6, panduan manajemen waktu 5, video atau rekaman ulang 5, forum diskusi atau kelompok 4, tidak perlu atau lainnya 3.">
+                                <div class="bar-row" style="--w:100%; --bar-color:var(--cyan); --row:0;">
+                                    <span class="bar-label">Latihan soal &amp; pembahasan</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">18</span>
+                                </div>
+                                <div class="bar-row" style="--w:55.56%; --bar-color:var(--teal); --row:1;">
+                                    <span class="bar-label">Ruang belajar kondusif</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">10</span>
+                                </div>
+                                <div class="bar-row" style="--w:33.33%; --bar-color:var(--ink); --row:2;">
+                                    <span class="bar-label">Akses materi lengkap</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">6</span>
+                                </div>
+                                <div class="bar-row" style="--w:27.78%; --bar-color:#334155; --row:3;">
+                                    <span class="bar-label">Panduan manajemen waktu</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">5</span>
+                                </div>
+                                <div class="bar-row" style="--w:27.78%; --bar-color:#334155; --row:4;">
+                                    <span class="bar-label">Video / rekaman ulang</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">5</span>
+                                </div>
+                                <div class="bar-row" style="--w:22.22%; --bar-color:#64748B; --row:5;">
+                                    <span class="bar-label">Forum diskusi / kelompok</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">4</span>
+                                </div>
+                                <div class="bar-row" style="--w:16.67%; --bar-color:#94A3B8; --row:6;">
+                                    <span class="bar-label">Tidak perlu / lainnya</span>
+                                    <div class="bar-track"><div class="bar-fill"></div></div>
+                                    <span class="bar-value">3</span>
+                                </div>
+                            </div>
+                            <p class="bar-note"><strong>35,3%</strong> responden menempatkan latihan soal &amp; pembahasan sebagai dukungan utama (18 dari 51).</p>
+                        </div>
+
+                        <div class="s8-side">
+                            <div class="insight-card panel reveal" style="--delay:.24s">
+                                <div class="panel-kicker">01 · Kampus</div>
+                                <h3 class="panel-title">Untuk Dosen &amp; Kampus</h3>
+                                <ul class="bullet-list">
+                                    <li><strong>Bank soal:</strong> Sediakan latihan dan pembahasan langkah.</li>
+                                    <li><strong>Platform terpusat:</strong> Optimalisasi UII Panopto &amp; modul.</li>
+                                    <li><strong>Fasilitas:</strong> Ruang belajar tenang dan jam buka panjang.</li>
+                                    <li><strong>Interaktif:</strong> Kuis singkat rutin di akhir kelas.</li>
+                                </ul>
+                            </div>
+                            <div class="insight-card panel panel--dark reveal" style="--delay:.32s">
+                                <div class="panel-kicker">02 · Mahasiswa</div>
+                                <h3 class="panel-title">Untuk Mahasiswa</h3>
+                                <ul class="bullet-list">
+                                    <li><strong>Ritme fokus:</strong> Terapkan jeda 30/5 atau 50/10 menit.</li>
+                                    <li><strong>Minim distraksi:</strong> Jauhkan gawai saat sesi belajar.</li>
+                                    <li><strong>Belajar aktif:</strong> Utamakan latihan soal dan diskusi.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.6s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Universitas Islam Indonesia</span><span class="dot-sep"></span><span class="page">08 / 09</span>
+                    </footer>
+                </div>
+            </section>
+            <!-- ========================================================
+                 SLIDE 9 — KEY FINDINGS & THANK YOU
+                 ======================================================== -->
+            <section class="slide slide--dark" id="slide-9" role="group" aria-roledescription="slide" aria-label="Slide 9 dari 9: Ringkasan Temuan Utama dan Penutup" data-title="Kesimpulan &amp; Penutup" aria-hidden="true">
+                <div class="slide-inner">
+                    <header class="slide-head">
+                        <div class="head-top">
+                            <div class="eyebrow reveal" style="--delay:.02s"><span class="eyebrow-num">08</span><span class="slash">/</span><span>Kesimpulan &amp; Penutup</span></div>
+                            <div class="tracker reveal" data-current="8" style="--delay:.02s" aria-hidden="true"></div>
+                        </div>
+                        <h2 class="slide-title reveal" style="--delay:.08s">Ringkasan Temuan Utama</h2>
+                    </header>
+
+                    <div class="closing-body">
+                        <div class="summary-grid">
+                            <div class="sum-card reveal" style="--delay:.16s">
+                                <span class="sum-idx">01</span>
+                                <span class="sum-num">70,6%</span>
+                                <span class="sum-label">Catatan Mandiri</span>
+                                <p class="sum-desc">Aktivitas paling sering di kelas.</p>
+                            </div>
+                            <div class="sum-card reveal" style="--delay:.22s">
+                                <span class="sum-idx">02</span>
+                                <span class="sum-num">4,25 <span class="unit">/ 5</span></span>
+                                <span class="sum-label">Efektivitas Tinggi</span>
+                                <p class="sum-desc">Median 4, modus 5, s = 0,91.</p>
+                            </div>
+                            <div class="sum-card reveal" style="--delay:.28s">
+                                <span class="sum-idx">03</span>
+                                <span class="sum-num">60,8%</span>
+                                <span class="sum-label">Kendala Utama</span>
+                                <p class="sum-desc">Distraksi digital &amp; atur waktu.</p>
+                            </div>
+                            <div class="sum-card reveal" style="--delay:.34s">
+                                <span class="sum-idx">04</span>
+                                <span class="sum-num">35,3%</span>
+                                <span class="sum-label">Dukungan #1</span>
+                                <p class="sum-desc">Latihan soal &amp; pembahasan.</p>
+                            </div>
+                        </div>
+
+                        <div class="summary-divider reveal" style="--delay:.42s" aria-hidden="true"></div>
+
+                        <div class="closing-block">
+                            <div class="closing-title reveal" style="--delay:.46s">TERIMA <span class="hl">KASIH</span></div>
+                            <div class="closing-sub reveal" style="--delay:.54s">Sesi Tanya Jawab &amp; Diskusi</div>
+                            <div class="closing-foot reveal" style="--delay:.6s">Kelompok Rifqi • Probabilitas dan Statistika • Universitas Islam Indonesia</div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot reveal" style="--delay:.64s">
+                        <span>Kelompok Rifqi</span><span class="dot-sep"></span><span>Probabilitas dan Statistika</span>
+                        <span class="foot-rule"></span>
+                        <span>Data Teranonimisasi</span><span class="dot-sep"></span><span class="page">09 / 09</span>
+                    </footer>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ============================================================
+         PRESENTATION CHROME — stays outside the 1920×1080 stage
+         ============================================================ -->
+    <div class="edit-hotzone" aria-hidden="true"></div>
+
+    <button class="edit-toggle" id="editToggle" type="button" aria-label="Aktifkan mode edit teks (tombol E)" aria-pressed="false" title="Mode edit teks (E)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+        <span>Edit</span>
+    </button>
+
+    <div class="edit-bar" id="editBar" role="status" aria-live="polite">
+        <span class="edit-status"><i></i><span id="editStatus">Mode edit aktif — klik teks untuk mengubah</span></span>
+        <button class="primary" id="downloadBtn" type="button" title="Simpan salinan HTML dengan semua perubahan teks">Unduh HTML</button>
+        <button id="resetBtn" type="button" title="Hapus perubahan teks yang tersimpan">Reset</button>
+    </div>
+
+    <nav class="deck-controls" id="deckControls" aria-label="Kontrol presentasi">
+        <button class="ctrl-btn" id="prevBtn" type="button" aria-label="Slide sebelumnya" title="Sebelumnya (←)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span class="ctrl-count" aria-live="polite"><b id="currNum">01</b><span>/</span><span id="totalNum">09</span></span>
+        <div class="ctrl-progress" id="ctrlProgress" role="tablist" aria-label="Lompat ke slide"></div>
+        <button class="ctrl-btn" id="nextBtn" type="button" aria-label="Slide berikutnya" title="Berikutnya (→)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+    </nav>
+
+    <script>
+        /* ============================================================
+           PRESENTATION SCRIPT
+           1) Data-driven decorative dots + section trackers
+           2) SlidePresentation: fixed-stage scaling, keyboard / touch /
+              wheel navigation, auto-hiding chrome
+           3) InlineEditor: click-to-edit text, localStorage autosave,
+              HTML snapshot download, reset
+           ============================================================ */
+        (function () {
+            'use strict';
+
+            /* --------------------------------------------------------
+               1. GENERATED DECORATIVE DATA
+               Every dot = 1 respondent (N = 51), colored by score:
+               1×score1, 9×score3, 16×score4, 25×score5 (score 2 = 0).
+               -------------------------------------------------------- */
+            function renderRespondentDots() {
+                const holder = document.getElementById('respondentDots');
+                if (!holder) return;
+                const scores = [1, ...Array(9).fill(3), ...Array(16).fill(4), ...Array(25).fill(5)];
+                const cx = 260;
+                const cy = 268;
+                const goldenAngle = 2.399963229728653;
+                const fragment = document.createDocumentFragment();
+
+                scores.forEach((score, i) => {
+                    const radius = 31 * Math.sqrt(i + 0.4);
+                    const angle = i * goldenAngle;
+                    const dot = document.createElement('span');
+                    dot.className = 'dot dot--s' + score;
+                    dot.style.left = (cx + Math.cos(angle) * radius).toFixed(2) + 'px';
+                    dot.style.top = (cy + Math.sin(angle) * radius).toFixed(2) + 'px';
+                    dot.style.setProperty('--i', i);
+                    dot.setAttribute('aria-hidden', 'true');
+                    fragment.appendChild(dot);
+                });
+
+                holder.appendChild(fragment);
+            }
+
+            function renderTrackers() {
+                document.querySelectorAll('.tracker').forEach((tracker) => {
+                    const current = Number(tracker.dataset.current || 1);
+                    const fragment = document.createDocumentFragment();
+                    for (let i = 1; i <= 8; i += 1) {
+                        const tick = document.createElement('i');
+                        if (i === current) tick.className = 'on';
+                        fragment.appendChild(tick);
+                    }
+                    tracker.appendChild(fragment);
+                });
+            }
+
+            /* --------------------------------------------------------
+               2. SLIDE PRESENTATION CONTROLLER
+               -------------------------------------------------------- */
+            class SlidePresentation {
+                constructor() {
+                    this.slides = Array.from(document.querySelectorAll('.slide'));
+                    this.currentSlide = 0;
+                    this.stage = document.getElementById('deckStage');
+                    this.controls = document.getElementById('deckControls');
+                    this.prevBtn = document.getElementById('prevBtn');
+                    this.nextBtn = document.getElementById('nextBtn');
+                    this.counterCurrent = document.getElementById('currNum');
+                    this.counterTotal = document.getElementById('totalNum');
+                    this.progress = document.getElementById('ctrlProgress');
+                    this.chromeTimer = null;
+                    this.lastWheelAt = 0;
+                    this.touchStart = null;
+
+                    this.buildProgress();
+                    this.counterTotal.textContent = String(this.slides.length).padStart(2, '0');
+                    this.setupStageScale();
+                    this.setupKeyboardNav();
+                    this.setupTouchNav();
+                    this.setupWheelNav();
+                    this.setupControls();
+
+                    const startIndex = this.getIndexFromHash();
+                    this.showSlide(startIndex, { chrome: false });
+                    this.revealChrome(2800);
+
+                    // Hash deep-links (e.g. deck.html#slide-4)
+                    window.addEventListener('hashchange', () => {
+                        const index = this.getIndexFromHash();
+                        if (index !== this.currentSlide) this.showSlide(index, { chrome: false });
+                    });
+                }
+
+                isEditing() {
+                    return document.body.classList.contains('is-editing');
+                }
+
+                getIndexFromHash() {
+                    const match = (window.location.hash || '').match(/slide-(\d+)/);
+                    if (!match) return 0;
+                    return Math.max(0, Math.min(Number(match[1]) - 1, this.slides.length - 1));
+                }
+
+                buildProgress() {
+                    this.progress.innerHTML = '';
+                    this.progressDots = this.slides.map((slide, index) => {
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.className = 'ctrl-dot';
+                        button.setAttribute('role', 'tab');
+                        button.setAttribute('aria-label', 'Ke slide ' + (index + 1) + ': ' + (slide.dataset.title || ''));
+                        button.addEventListener('click', () => {
+                            this.goToSlide(index);
+                            this.revealChrome();
+                        });
+                        this.progress.appendChild(button);
+                        return button;
+                    });
+                }
+
+                setupStageScale() {
+                    const scaleStage = () => {
+                        const vw = window.innerWidth;
+                        const vh = window.innerHeight;
+                        const factor = Math.min(vw / 1920, vh / 1080);
+                        const x = (vw - 1920 * factor) / 2;
+                        const y = (vh - 1080 * factor) / 2;
+                        this.stage.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + factor + ')';
+                    };
+                    scaleStage();
+                    window.addEventListener('resize', scaleStage);
+                    window.addEventListener('orientationchange', scaleStage);
+                }
+
+                showSlide(index, options) {
+                    const opts = options || {};
+                    const nextIndex = Math.max(0, Math.min(index, this.slides.length - 1));
+                    this.currentSlide = nextIndex;
+
+                    this.slides.forEach((slide, i) => {
+                        const isActive = i === nextIndex;
+                        slide.classList.toggle('active', isActive);
+                        slide.classList.toggle('visible', isActive);
+                        slide.setAttribute('aria-hidden', String(!isActive));
+                    });
+
+                    this.counterCurrent.textContent = String(nextIndex + 1).padStart(2, '0');
+                    this.progressDots.forEach((dot, i) => {
+                        const isActive = i === nextIndex;
+                        dot.classList.toggle('active', isActive);
+                        dot.setAttribute('aria-selected', String(isActive));
+                    });
+
+                    const hash = '#slide-' + (nextIndex + 1);
+                    try {
+                        window.history.replaceState(null, '', hash);
+                    } catch (error) {
+                        window.location.hash = hash;
+                    }
+
+                    if (opts.chrome !== false) this.revealChrome();
+                }
+
+                /* Programmatic navigation used by export scripts; does not reveal chrome. */
+                goToSlide(index) {
+                    this.hideChrome();
+                    this.showSlide(index, { chrome: false });
+                }
+
+                next() {
+                    this.showSlide(this.currentSlide + 1);
+                }
+
+                prev() {
+                    this.showSlide(this.currentSlide - 1);
+                }
+
+                revealChrome(duration) {
+                    if (this.isEditing()) return;
+                    this.controls.classList.add('show');
+                    window.clearTimeout(this.chromeTimer);
+                    this.chromeTimer = window.setTimeout(() => {
+                        if (!this.isEditing()) this.controls.classList.remove('show');
+                    }, typeof duration === 'number' ? duration : 2600);
+                }
+
+                hideChrome() {
+                    this.controls.classList.remove('show');
+                    window.clearTimeout(this.chromeTimer);
+                }
+
+                setupControls() {
+                    this.prevBtn.addEventListener('click', () => {
+                        this.prev();
+                    });
+                    this.nextBtn.addEventListener('click', () => {
+                        this.next();
+                    });
+
+                    // Reveal chrome on pointer activity; it fades out again after a pause.
+                    document.addEventListener('mousemove', () => {
+                        if (!this.isEditing()) this.revealChrome();
+                    }, { passive: true });
+
+                    document.addEventListener('touchstart', () => {
+                        if (!this.isEditing()) this.revealChrome(2000);
+                    }, { passive: true });
+                }
+
+                setupKeyboardNav() {
+                    document.addEventListener('keydown', (event) => {
+                        if (this.isEditing()) return;
+                        if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+                        const target = event.target;
+                        const tag = target && target.tagName ? target.tagName : '';
+                        if (target && (target.isContentEditable || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) return;
+
+                        const onButton = tag === 'BUTTON' || tag === 'A';
+
+                        if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'PageDown' || ((event.key === ' ' || event.key === 'Spacebar') && !onButton)) {
+                            event.preventDefault();
+                            this.next();
+                        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp' || event.key === 'PageUp') {
+                            event.preventDefault();
+                            this.prev();
+                        } else if (event.key === 'Home') {
+                            event.preventDefault();
+                            this.showSlide(0);
+                        } else if (event.key === 'End') {
+                            event.preventDefault();
+                            this.showSlide(this.slides.length - 1);
+                        } else if (event.key === 'f' || event.key === 'F') {
+                            event.preventDefault();
+                            this.toggleFullscreen();
+                        }
+                    });
+                }
+
+                toggleFullscreen() {
+                    try {
+                        if (!document.fullscreenElement) {
+                            const request = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+                            if (request) {
+                                const result = request.call(document.documentElement);
+                                if (result && typeof result.catch === 'function') result.catch(() => {});
+                            }
+                        } else {
+                            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                            if (exit) {
+                                const result = exit.call(document);
+                                if (result && typeof result.catch === 'function') result.catch(() => {});
+                            }
+                        }
+                    } catch (error) {
+                        /* Fullscreen may be blocked by the browser; navigation still works. */
+                    }
+                }
+
+                setupTouchNav() {
+                    document.addEventListener('touchstart', (event) => {
+                        if (this.isEditing()) return;
+                        const touch = event.changedTouches[0];
+                        this.touchStart = { x: touch.clientX, y: touch.clientY, at: Date.now() };
+                    }, { passive: true });
+
+                    document.addEventListener('touchend', (event) => {
+                        if (this.isEditing() || !this.touchStart) return;
+                        const target = event.target;
+                        if (target && target.closest && target.closest('.deck-controls, .edit-bar, .edit-toggle')) {
+                            this.touchStart = null;
+                            return;
+                        }
+                        const touch = event.changedTouches[0];
+                        const dx = touch.clientX - this.touchStart.x;
+                        const dy = touch.clientY - this.touchStart.y;
+                        const elapsed = Date.now() - this.touchStart.at;
+                        this.touchStart = null;
+
+                        if (elapsed > 900) return;
+                        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                            if (dx < 0) this.next(); else this.prev();
+                        } else if (Math.abs(dy) > 80 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+                            if (dy < 0) this.next(); else this.prev();
+                        }
+                    }, { passive: true });
+                }
+
+                setupWheelNav() {
+                    document.addEventListener('wheel', (event) => {
+                        if (this.isEditing()) return;
+                        const target = event.target;
+                        if (target && target.closest && target.closest('.deck-controls, .edit-bar, .edit-toggle')) return;
+
+                        const now = Date.now();
+                        if (now - this.lastWheelAt < 900) return;
+                        if (Math.abs(event.deltaY) < 24) return;
+
+                        this.lastWheelAt = now;
+                        if (event.deltaY > 0) this.next(); else this.prev();
+                    }, { passive: true });
+                }
+            }
+
+            /* --------------------------------------------------------
+               3. INLINE EDITOR
+               Press E (or hover / tap the top-left hotzone) to enter edit
+               mode. Click any marked text to edit; changes autosave to
+               localStorage and can be baked into a downloaded HTML file.
+               -------------------------------------------------------- */
+            class InlineEditor {
+                constructor(presentation) {
+                    this.presentation = presentation;
+                    this.storageKey = 'uii-belajar-mandiri-edits-v2';
+                    this.isActive = false;
+                    this.hotzone = document.querySelector('.edit-hotzone');
+                    this.toggle = document.getElementById('editToggle');
+                    this.bar = document.getElementById('editBar');
+                    this.statusEl = document.getElementById('editStatus');
+                    this.downloadBtn = document.getElementById('downloadBtn');
+                    this.resetBtn = document.getElementById('resetBtn');
+                    this.elements = [];
+                    this.hideTimer = null;
+
+                    this.collectEditableElements();
+                    this.restore();
+                    this.bindEvents();
+                }
+
+                collectEditableElements() {
+                    const selector = [
+                        'h1', 'h2', 'h3', 'p', 'li',
+                        '.eyebrow', '.kpi-num', '.kpi-cap', '.stat-hero-num', '.stat-hero-label',
+                        '.stat-num', '.stat-label', '.sum-num', '.sum-label', '.sum-idx',
+                        '.author-name', '.author-id', '.brand-meta', '.map-big', '.map-word',
+                        '.closing-title', '.closing-sub', '.closing-foot', '.brief-index',
+                        '.vbar-value', '.hbar-value', '.bar-label', '.bar-value',
+                        '.stack-label', '.stack-active', '.explore-num', '.explore-sub'
+                    ].join(',');
+
+                    const candidates = [];
+                    document.querySelectorAll('.slide').forEach((slide, slideIndex) => {
+                        slide.querySelectorAll(selector).forEach((el) => {
+                            // Skip decorative text hidden from assistive tech. Inactive slides are
+                            // also aria-hidden, so only ancestors inside this slide count.
+                            const hidden = el.closest('[aria-hidden="true"]');
+                            if (hidden && hidden !== slide && slide.contains(hidden)) return;
+                            candidates.push({ el, slideIndex });
+                        });
+                    });
+
+                    // Only edit the outermost matching node so nested spans stay intact
+                    const candidateSet = new Set(candidates.map((item) => item.el));
+                    const filtered = candidates.filter(({ el }) => {
+                        let parent = el.parentElement;
+                        while (parent && !parent.classList.contains('slide')) {
+                            if (candidateSet.has(parent)) return false;
+                            parent = parent.parentElement;
+                        }
+                        return true;
+                    });
+
+                    filtered.forEach(({ el, slideIndex }, index) => {
+                        el.dataset.editId = 's' + (slideIndex + 1) + '-e' + index;
+                        el.spellcheck = false;
+                        this.elements.push(el);
+                    });
+                }
+
+                restore() {
+                    let saved = null;
+                    try {
+                        saved = JSON.parse(window.localStorage.getItem(this.storageKey) || 'null');
+                    } catch (error) {
+                        saved = null;
+                    }
+                    if (!saved || typeof saved !== 'object') return;
+
+                    this.elements.forEach((el) => {
+                        const value = saved[el.dataset.editId];
+                        if (typeof value === 'string') el.innerHTML = value;
+                    });
+                }
+
+                persist() {
+                    const data = {};
+                    this.elements.forEach((el) => {
+                        data[el.dataset.editId] = el.innerHTML;
+                    });
+                    try {
+                        window.localStorage.setItem(this.storageKey, JSON.stringify(data));
+                        return true;
+                    } catch (error) {
+                        return false;
+                    }
+                }
+
+                setStatus(message) {
+                    if (this.statusEl) this.statusEl.textContent = message;
+                }
+
+                toggleEditMode(force) {
+                    const next = typeof force === 'boolean' ? force : !this.isActive;
+                    if (next === this.isActive) return;
+
+                    this.isActive = next;
+                    document.body.classList.toggle('is-editing', next);
+                    this.toggle.classList.toggle('active', next);
+                    this.toggle.setAttribute('aria-pressed', String(next));
+
+                    if (next) {
+                        window.clearTimeout(this.hideTimer);
+                        this.toggle.classList.add('show');
+                        this.presentation.hideChrome();
+                        this.elements.forEach((el) => {
+                            el.setAttribute('contenteditable', 'true');
+                            el.setAttribute('spellcheck', 'false');
+                        });
+                        this.setStatus('Mode edit aktif — klik teks untuk mengubah');
+                    } else {
+                        this.elements.forEach((el) => {
+                            el.removeAttribute('contenteditable');
+                        });
+                        const saved = this.persist();
+                        this.setStatus(saved ? 'Perubahan tersimpan otomatis' : 'Penyimpanan lokal tidak tersedia — unduh HTML untuk menyimpan');
+                        this.toggle.classList.remove('show');
+                    }
+                }
+
+                bindEvents() {
+                    const showToggle = () => {
+                        window.clearTimeout(this.hideTimer);
+                        this.toggle.classList.add('show');
+                    };
+                    const scheduleHide = () => {
+                        window.clearTimeout(this.hideTimer);
+                        this.hideTimer = window.setTimeout(() => {
+                            if (!this.isActive) this.toggle.classList.remove('show');
+                        }, 400);
+                    };
+
+                    // Hover hotzone with a 400ms grace period (no CSS sibling selector)
+                    this.hotzone.addEventListener('mouseenter', showToggle);
+                    this.hotzone.addEventListener('mouseleave', scheduleHide);
+                    this.toggle.addEventListener('mouseenter', () => window.clearTimeout(this.hideTimer));
+                    this.toggle.addEventListener('mouseleave', scheduleHide);
+
+                    // Click / tap hotzone or button
+                    this.hotzone.addEventListener('click', () => this.toggleEditMode());
+                    this.toggle.addEventListener('click', () => this.toggleEditMode());
+
+                    // Text input → autosave
+                    this.elements.forEach((el) => {
+                        el.addEventListener('input', () => {
+                            const saved = this.persist();
+                            this.setStatus(saved ? 'Tersimpan otomatis' : 'Penyimpanan lokal tidak tersedia — unduh HTML untuk menyimpan');
+                        });
+
+                        // Paste as plain text so foreign styling cannot break the stage
+                        el.addEventListener('paste', (event) => {
+                            const clipboard = event.clipboardData || window.clipboardData;
+                            if (!clipboard) return;
+                            event.preventDefault();
+                            const text = clipboard.getData('text/plain');
+                            try {
+                                document.execCommand('insertText', false, text);
+                            } catch (error) {
+                                /* If execCommand is unavailable, leave the selection untouched. */
+                            }
+                        });
+                    });
+
+                    this.downloadBtn.addEventListener('click', () => this.downloadHtml());
+
+                    this.resetBtn.addEventListener('click', () => {
+                        const confirmed = window.confirm('Hapus semua perubahan teks yang tersimpan dan muat ulang presentasi?');
+                        if (!confirmed) return;
+                        try {
+                            window.localStorage.removeItem(this.storageKey);
+                        } catch (error) {
+                            /* Ignore storage errors; reload still resets the DOM. */
+                        }
+                        window.location.reload();
+                    });
+
+                    // Global shortcuts: E toggles edit mode, Escape leaves it
+                    document.addEventListener('keydown', (event) => {
+                        const target = event.target;
+                        const typing = target && (target.isContentEditable || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
+                        if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+                        if ((event.key === 'e' || event.key === 'E') && !typing && !this.presentation.isEditing()) {
+                            event.preventDefault();
+                            this.toggleEditMode();
+                        } else if (event.key === 'Escape' && this.isActive) {
+                            event.preventDefault();
+                            this.toggleEditMode(false);
+                        }
+                    });
+                }
+
+                downloadHtml() {
+                    const clone = document.documentElement.cloneNode(true);
+
+                    // Strip edit-mode state from the saved copy
+                    clone.querySelectorAll('[contenteditable]').forEach((el) => {
+                        el.removeAttribute('contenteditable');
+                    });
+                    const cloneBody = clone.querySelector('body');
+                    if (cloneBody) cloneBody.classList.remove('is-editing');
+
+                    const cloneToggle = clone.querySelector('#editToggle');
+                    if (cloneToggle) cloneToggle.classList.remove('show', 'active');
+                    const cloneStatus = clone.querySelector('#editStatus');
+                    if (cloneStatus) cloneStatus.textContent = 'Mode edit aktif — klik teks untuk mengubah';
+
+                    // Clear JS-injected nodes so they are regenerated cleanly on reopen
+                    const cloneDots = clone.querySelector('#respondentDots');
+                    if (cloneDots) cloneDots.innerHTML = '';
+                    clone.querySelectorAll('.tracker').forEach((el) => { el.innerHTML = ''; });
+                    const cloneProgress = clone.querySelector('#ctrlProgress');
+                    if (cloneProgress) cloneProgress.innerHTML = '';
+                    const cloneControls = clone.querySelector('#deckControls');
+                    if (cloneControls) cloneControls.classList.remove('show');
+
+                    // Always open the downloaded file on slide 1
+                    clone.querySelectorAll('.slide').forEach((slide, index) => {
+                        slide.classList.toggle('active', index === 0);
+                        slide.classList.toggle('visible', index === 0);
+                        slide.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
+                    });
+
+                    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+                    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'preferensi-kebiasaan-persepsi-belajar-mandiri-uii.html';
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+                    this.setStatus('File HTML diunduh — perubahan teks tersimpan di dalamnya');
+                }
+            }
+
+            /* --------------------------------------------------------
+               4. BOOT
+               -------------------------------------------------------- */
+            renderRespondentDots();
+            renderTrackers();
+
+            const presentation = new SlidePresentation();
+            const editor = new InlineEditor(presentation);
+
+            window.presentation = presentation;
+            window.editor = editor;
+        })();
+    </script>
+</body>
+</html>
